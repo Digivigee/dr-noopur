@@ -467,11 +467,46 @@ export default function AppointmentClient({
                         <MapPin className="w-5 h-5" />
                       </div>
                       <div>
-                        <span className="text-[14px] font-bold text-slate-800 block group-hover:text-[#88213B] transition-colors">
-                          Visit the Clinic (Marengo CIMS)
+                        <span
+                          data-edit-key="appt-loc-1-title"
+                          className="text-[14px] font-bold text-slate-800 block group-hover:text-[#88213B] transition-colors"
+                        >
+                          Visit Clinic 1 (Marengo CIMS)
                         </span>
-                        <span className="text-[12px] text-slate-500">
+                        <span
+                          data-edit-key="appt-loc-1-sub"
+                          className="text-[12px] text-slate-500"
+                        >
                           Science City Road, Sola, Ahmedabad &middot; Open Maps
+                        </span>
+                      </div>
+                    </div>
+                    <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#D84C70] group-hover:translate-x-1 transition-all" />
+                  </a>
+
+                  {/* Visit Clinic 2 - Direct Google Maps 1-Click Link */}
+                  <a
+                    href="https://share.google/DlbaDfXoVaXGCrLKL"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between p-3.5 rounded-2xl bg-[#FFF8F9] hover:bg-[#FDF2F4] border border-[#F5D6DE] transition-all group cursor-pointer"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-[#D84C70] text-white flex items-center justify-center flex-shrink-0 shadow-xs group-hover:scale-105 transition-transform">
+                        <MapPin className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <span
+                          data-edit-key="appt-loc-2-title"
+                          className="text-[14px] font-bold text-slate-800 block group-hover:text-[#88213B] transition-colors"
+                        >
+                          Visit Clinic 2 (Dr. Noopur Patel Breast Clinic)
+                        </span>
+                        <span
+                          data-edit-key="appt-loc-2-sub"
+                          className="text-[12px] text-slate-500"
+                        >
+                          Ahmedabad, Gujarat &middot; Open Live Map
                         </span>
                       </div>
                     </div>

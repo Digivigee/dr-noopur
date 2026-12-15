@@ -1,8 +1,7 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { SlotImage } from "@/components/common/SlotImage";
 import {
   MapPin,
@@ -12,10 +11,23 @@ import {
   Navigation,
   Mail,
   ExternalLink,
+  Compass,
+  Building2,
 } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
 
 export default function ClinicLocationSection() {
+  const [rightView, setRightView] = useState<"map" | "photo">("map");
+  const [mapLoc, setMapLoc] = useState<"cims" | "clinic2">("cims");
+
+  const mapEmbedUrl =
+    mapLoc === "cims"
+      ? `https://maps.google.com/maps?q=${encodeURIComponent(
+          "Marengo CIMS Hospital, Off Science City Road, Sola, Ahmedabad, Gujarat 380060"
+        )}&t=&z=15&ie=UTF8&iwloc=&output=embed`
+      : `https://maps.google.com/maps?q=${encodeURIComponent(
+          "Dr. Noopur Patel Breast Cancer Surgeon Ahmedabad Gujarat"
+        )}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
   return (
     <section className="w-full py-16 lg:py-24 bg-white border-b border-[#F5E6EA]" id="location">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -101,15 +113,19 @@ export default function ClinicLocationSection() {
               </div>
             </div>
 
-            {/* Interactive Map Bar */}
+            {/* Interactive Map Bar 1 */}
             <div className="p-4 rounded-2xl bg-[#FAF7F8] border border-[#F0D5DC] flex flex-col sm:flex-row items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-xl bg-white border border-[#EED7DC] flex items-center justify-center text-[#88213B] shrink-0">
                   <Navigation className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-slate-900">Locate Marengo CIMS Hospital</div>
-                  <div className="text-[11px] text-slate-500">Science City Road, Sola, Ahmedabad, Gujarat 380060</div>
+                  <div data-edit-key="home-loc-1-title" className="text-xs font-bold text-slate-900">
+                    1. Marengo CIMS Hospital
+                  </div>
+                  <div data-edit-key="home-loc-1-addr" className="text-[11px] text-slate-500">
+                    Science City Road, Sola, Ahmedabad, Gujarat 380060
+                  </div>
                 </div>
               </div>
 
@@ -120,6 +136,33 @@ export default function ClinicLocationSection() {
                 className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#EED7DC] text-[#88213B] text-xs font-bold hover:bg-[#FFF5F7] transition-all shadow-2xs"
               >
                 <span>Open in Maps</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            </div>
+
+            {/* Interactive Map Bar 2 */}
+            <div className="p-4 rounded-2xl bg-[#FAF7F8] border border-[#F0D5DC] flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-xl bg-white border border-[#EED7DC] flex items-center justify-center text-[#D84C70] shrink-0">
+                  <MapPin className="w-4 h-4" />
+                </div>
+                <div>
+                  <div data-edit-key="home-loc-2-title" className="text-xs font-bold text-slate-900">
+                    2. Dr. Noopur Patel Breast Clinic (Location 2)
+                  </div>
+                  <div data-edit-key="home-loc-2-addr" className="text-[11px] text-slate-500">
+                    Dr. Noopur Patel | Breast Cancer Surgeon, Ahmedabad, Gujarat
+                  </div>
+                </div>
+              </div>
+
+              <a
+                href="https://share.google/DlbaDfXoVaXGCrLKL"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#EED7DC] text-[#88213B] text-xs font-bold hover:bg-[#FFF5F7] transition-all shadow-2xs"
+              >
+                <span>Open Live Map</span>
                 <ExternalLink className="w-3 h-3" />
               </a>
             </div>
@@ -136,32 +179,96 @@ export default function ClinicLocationSection() {
             </div>
           </div>
 
-          {/* Right Column: Reception Photo Card */}
-          <div className="lg:col-span-6 flex flex-col">
-            <div className="relative w-full h-full min-h-[340px] sm:min-h-[400px] rounded-3xl overflow-hidden border border-[#F0D5DC] shadow-sm bg-slate-100 group">
-              <SlotImage
-                slot={6}
-                src="/images/doctor/assets/clinic-reception.jpg"
-                alt="Dr. Noopur Patel Clinic Reception at Marengo CIMS Hospital"
-                fill
-                className="object-cover object-center group-hover:scale-103 transition-transform duration-500"
-                sizes="(max-width: 1024px) 100vw, 600px"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent pointer-events-none" />
-
-              {/* Bottom Badge on Image */}
-              <div className="absolute bottom-5 left-5 right-5 text-white">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-[11px] font-bold text-white border border-white/30 mb-1.5">
-                  <MapPin className="w-3 h-3 text-rose-300" />
-                  <span>Marengo CIMS Hospital Campus</span>
-                </div>
-                <div className="font-serif text-lg sm:text-xl font-bold">
-                  Dedicated Breast Care Clinic &amp; Consultation Suite
-                </div>
-                <div className="text-xs text-slate-200 mt-0.5">
-                  Private, empathetic consultation setting with specialized lady support staff.
-                </div>
+          {/* Right Column: Live Map & Reception Photo Switcher */}
+          <div className="lg:col-span-6 flex flex-col gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#FAF7F8] border border-[#F0D5DC] text-xs font-bold">
+                <button
+                  type="button"
+                  onClick={() => setRightView("map")}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+                    rightView === "map" ? "bg-[#88213B] text-white" : "text-slate-600 hover:text-slate-900"
+                  }`}
+                >
+                  <Compass className="w-3.5 h-3.5" />
+                  <span>Live Map</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setRightView("photo")}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+                    rightView === "photo" ? "bg-[#88213B] text-white" : "text-slate-600 hover:text-slate-900"
+                  }`}
+                >
+                  <Building2 className="w-3.5 h-3.5" />
+                  <span>Clinic Photo</span>
+                </button>
               </div>
+
+              {rightView === "map" && (
+                <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#FAF7F8] border border-[#F0D5DC] text-[11px] font-bold">
+                  <button
+                    type="button"
+                    onClick={() => setMapLoc("cims")}
+                    className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer ${
+                      mapLoc === "cims" ? "bg-[#D84C70] text-white" : "text-slate-600"
+                    }`}
+                  >
+                    Marengo CIMS
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMapLoc("clinic2")}
+                    className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer ${
+                      mapLoc === "clinic2" ? "bg-[#D84C70] text-white" : "text-slate-600"
+                    }`}
+                  >
+                    Clinic 2
+                  </button>
+                </div>
+              )}
+            </div>
+
+            <div className="relative w-full h-full min-h-[340px] sm:min-h-[400px] rounded-3xl overflow-hidden border border-[#F0D5DC] shadow-sm bg-slate-100 group">
+              {rightView === "map" ? (
+                <iframe
+                  key={mapLoc}
+                  title="Dr. Noopur Patel Clinic Live Map"
+                  src={mapEmbedUrl}
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="w-full h-full min-h-[340px] sm:min-h-[400px]"
+                />
+              ) : (
+                <>
+                  <SlotImage
+                    slot={6}
+                    src="/images/doctor/assets/clinic-reception.jpg"
+                    alt="Dr. Noopur Patel Clinic Reception at Marengo CIMS Hospital"
+                    fill
+                    className="object-cover object-center group-hover:scale-103 transition-transform duration-500"
+                    sizes="(max-width: 1024px) 100vw, 600px"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent pointer-events-none" />
+
+                  {/* Bottom Badge on Image */}
+                  <div className="absolute bottom-5 left-5 right-5 text-white">
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-[11px] font-bold text-white border border-white/30 mb-1.5">
+                      <MapPin className="w-3 h-3 text-rose-300" />
+                      <span>Marengo CIMS Hospital Campus</span>
+                    </div>
+                    <div className="font-serif text-lg sm:text-xl font-bold">
+                      Dedicated Breast Care Clinic &amp; Consultation Suite
+                    </div>
+                    <div className="text-xs text-slate-200 mt-0.5">
+                      Private, empathetic consultation setting with specialized lady support staff.
+                    </div>
+                  </div>
+                </>
+              )}
             </div>
           </div>
         </div>

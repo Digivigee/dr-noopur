@@ -15,6 +15,7 @@ import {
   UpsertVisualDraftInput,
   VisualImageConfig,
   VisualStyleConfig,
+  VisualHistoryStatus,
 } from "@/types/visualEditor";
 import {
   applySectionLayoutToDom,
@@ -59,27 +60,44 @@ interface VisualEditorContextValue {
   currentPagePath: string;
   overrides: ResolvedVisualOverride[];
   pendingDraftCount: number;
+  historyStatus: VisualHistoryStatus;
   isSaving: boolean;
   isPublishing: boolean;
   previewDevice: "desktop" | "mobile";
   setPreviewDevice: (device: "desktop" | "mobile") => void;
   publishAll: () => Promise<void>;
   discardAll: () => Promise<void>;
+  undoLast: () => Promise<void>;
+  redoLast: () => Promise<void>;
+  saveBaseline: () => Promise<void>;
+  restoreBaseline: () => Promise<void>;
   refreshOverrides: () => Promise<void>;
   toastMessage: string | null;
 }
+
+const DEFAULT_HISTORY_STATUS: VisualHistoryStatus = {
+  canUndo: false,
+  canRedo: false,
+  totalChanges: 0,
+  hasBaseline: false,
+};
 
 const VisualEditorContext = createContext<VisualEditorContextValue>({
   isEditMode: false,
   currentPagePath: "/",
   overrides: [],
   pendingDraftCount: 0,
+  historyStatus: DEFAULT_HISTORY_STATUS,
   isSaving: false,
   isPublishing: false,
   previewDevice: "desktop",
   setPreviewDevice: () => {},
   publishAll: async () => {},
   discardAll: async () => {},
+  undoLast: async () => {},
+  redoLast: async () => {},
+  saveBaseline: async () => {},
+  restoreBaseline: async () => {},
   refreshOverrides: async () => {},
   toastMessage: null,
 });
@@ -156,6 +174,9 @@ export function VisualEditorProvider({
   const currentPagePath = normalizeClientPath(pathname);
 
   const [overrides, setOverrides] = useState<ResolvedVisualOverride[]>([]);
+  const [historyStatus, setHistoryStatus] = useState<VisualHistoryStatus>(
+    DEFAULT_HISTORY_STATUS
+  );
   const [isSaving, setIsSaving] = useState(false);
   const [isPublishing, setIsPublishing] = useState(false);
   const [previewDevice, setPreviewDevice] = useState<"desktop" | "mobile">(
@@ -221,6 +242,9 @@ export function VisualEditorProvider({
       const data = await res.json();
       if (data.success && Array.isArray(data.items)) {
         setOverrides(data.items);
+        if (data.history) {
+          setHistoryStatus(data.history);
+        }
         if (!isEditMode && typeof window !== "undefined") {
           try {
             localStorage.setItem(cacheKey, JSON.stringify(data.items));
@@ -351,6 +375,11 @@ export function VisualEditorProvider({
           }
           return [...prev, saved];
         });
+        setHistoryStatus((prev) => ({
+          ...prev,
+          canUndo: true,
+          totalChanges: prev.totalChanges + 1,
+        }));
         return saved;
       } catch (err) {
         showToast(err instanceof Error ? err.message : "Error saving draft");
@@ -904,6 +933,101 @@ export function VisualEditorProvider({
     }
   }, [currentPagePath]);
 
+  const undoLast = useCallback(async () => {
+    setIsSaving(true);
+    try {
+      const res = await fetch("/api/visual-editor", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "undo",
+          pagePath: currentPagePath,
+        }),
+      });
+      const data = await res.json();
+      if (res.ok && data.undone) {
+        try {
+          localStorage.removeItem(`ve_published_v1:${currentPagePath}`);
+          localStorage.setItem("drn_visual_editor_sync_ts", String(Date.now()));
+        } catch {}
+        window.location.reload();
+      } else {
+        showToast("Nothing to undo");
+      }
+    } finally {
+      setIsSaving(false);
+    }
+  }, [currentPagePath, showToast]);
+
+  const redoLast = useCallback(async () => {
+    setIsSaving(true);
+    try {
+      const res = await fetch("/api/visual-editor", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "redo",
+          pagePath: currentPagePath,
+        }),
+      });
+      const data = await res.json();
+      if (res.ok && data.redone) {
+        try {
+          localStorage.removeItem(`ve_published_v1:${currentPagePath}`);
+          localStorage.setItem("drn_visual_editor_sync_ts", String(Date.now()));
+        } catch {}
+        window.location.reload();
+      } else {
+        showToast("Nothing to redo");
+      }
+    } finally {
+      setIsSaving(false);
+    }
+  }, [currentPagePath, showToast]);
+
+  const saveBaseline = useCallback(async () => {
+    setIsSaving(true);
+    try {
+      const res = await fetch("/api/visual-editor", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "save-baseline" }),
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        await refreshOverrides();
+        showToast("Saved current website as Safe Default!");
+      } else {
+        showToast(data.error || "Failed to save default baseline");
+      }
+    } finally {
+      setIsSaving(false);
+    }
+  }, [refreshOverrides, showToast]);
+
+  const restoreBaseline = useCallback(async () => {
+    setIsSaving(true);
+    try {
+      const res = await fetch("/api/visual-editor", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "restore-baseline" }),
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        try {
+          localStorage.removeItem(`ve_published_v1:${currentPagePath}`);
+          localStorage.setItem("drn_visual_editor_sync_ts", String(Date.now()));
+        } catch {}
+        window.location.reload();
+      } else {
+        showToast(data.error || "Failed to restore default");
+      }
+    } finally {
+      setIsSaving(false);
+    }
+  }, [currentPagePath, showToast]);
+
   const pendingDraftCount = overrides.filter((o) => o.hasDraftChanges).length;
 
   return (
@@ -913,12 +1037,17 @@ export function VisualEditorProvider({
         currentPagePath,
         overrides,
         pendingDraftCount,
+        historyStatus,
         isSaving,
         isPublishing,
         previewDevice,
         setPreviewDevice,
         publishAll,
         discardAll,
+        undoLast,
+        redoLast,
+        saveBaseline,
+        restoreBaseline,
         refreshOverrides,
         toastMessage,
       }}

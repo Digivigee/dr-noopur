@@ -13,6 +13,10 @@ import {
   LayoutDashboard,
   Loader2,
   CheckCircle2,
+  Undo2,
+  Redo2,
+  ShieldCheck,
+  RotateCcw,
 } from "lucide-react";
 import { useVisualEditor } from "./VisualEditorProvider";
 
@@ -43,12 +47,17 @@ export default function VisualEditorToolbar() {
     isEditMode,
     currentPagePath,
     pendingDraftCount,
+    historyStatus,
     isSaving,
     isPublishing,
     previewDevice,
     setPreviewDevice,
     publishAll,
     discardAll,
+    undoLast,
+    redoLast,
+    saveBaseline,
+    restoreBaseline,
   } = useVisualEditor();
 
   if (!isEditMode) return null;
@@ -97,32 +106,104 @@ export default function VisualEditorToolbar() {
         </span>
       </div>
 
-      {/* Center: Device Preview Switch */}
-      <div className="hidden md:flex items-center bg-slate-900 border border-slate-800 rounded-lg p-0.5">
-        <button
-          type="button"
-          onClick={() => setPreviewDevice("desktop")}
-          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold transition-colors ${
-            previewDevice === "desktop"
-              ? "bg-slate-700 text-white"
-              : "text-slate-400 hover:text-white"
-          }`}
-        >
-          <Monitor className="w-3.5 h-3.5" />
-          <span>Desktop</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => setPreviewDevice("mobile")}
-          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold transition-colors ${
-            previewDevice === "mobile"
-              ? "bg-slate-700 text-white"
-              : "text-slate-400 hover:text-white"
-          }`}
-        >
-          <Smartphone className="w-3.5 h-3.5" />
-          <span>Mobile</span>
-        </button>
+      {/* Center: Undo / Redo + Device Preview Switch */}
+      <div className="hidden md:flex items-center gap-2">
+        {/* Undo / Redo + History */}
+        <div className="flex items-center bg-slate-900 border border-slate-800 rounded-lg p-0.5">
+          <button
+            type="button"
+            disabled={!historyStatus.canUndo || isSaving || isPublishing}
+            onClick={undoLast}
+            title="Undo last change"
+            className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold text-slate-200 hover:bg-slate-800 disabled:opacity-35 disabled:pointer-events-none transition-colors"
+          >
+            <Undo2 className="w-3.5 h-3.5" />
+            <span>Undo</span>
+          </button>
+          <button
+            type="button"
+            disabled={!historyStatus.canRedo || isSaving || isPublishing}
+            onClick={redoLast}
+            title="Redo undone change"
+            className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold text-slate-200 hover:bg-slate-800 disabled:opacity-35 disabled:pointer-events-none transition-colors"
+          >
+            <Redo2 className="w-3.5 h-3.5" />
+            <span>Redo</span>
+          </button>
+          {historyStatus.totalChanges > 0 && (
+            <span className="px-2 text-[10px] font-bold text-slate-400 border-l border-slate-800">
+              {historyStatus.totalChanges} saved
+            </span>
+          )}
+        </div>
+
+        {/* Device Preview */}
+        <div className="flex items-center bg-slate-900 border border-slate-800 rounded-lg p-0.5">
+          <button
+            type="button"
+            onClick={() => setPreviewDevice("desktop")}
+            className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold transition-colors ${
+              previewDevice === "desktop"
+                ? "bg-slate-700 text-white"
+                : "text-slate-400 hover:text-white"
+            }`}
+          >
+            <Monitor className="w-3.5 h-3.5" />
+            <span className="hidden xl:inline">Desktop</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setPreviewDevice("mobile")}
+            className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold transition-colors ${
+              previewDevice === "mobile"
+                ? "bg-slate-700 text-white"
+                : "text-slate-400 hover:text-white"
+            }`}
+          >
+            <Smartphone className="w-3.5 h-3.5" />
+            <span className="hidden xl:inline">Mobile</span>
+          </button>
+        </div>
+
+        {/* Safe Default Baseline */}
+        <div className="flex items-center bg-slate-900 border border-slate-800 rounded-lg p-0.5">
+          <button
+            type="button"
+            disabled={isSaving || isPublishing}
+            onClick={() => {
+              if (
+                window.confirm(
+                  "Save the current website state as your Safe Default Baseline?"
+                )
+              ) {
+                saveBaseline();
+              }
+            }}
+            title="Lock current version as Safe Default Baseline"
+            className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold text-sky-300 hover:bg-slate-800 disabled:opacity-40 transition-colors"
+          >
+            <ShieldCheck className="w-3.5 h-3.5" />
+            <span className="hidden xl:inline">Set Default</span>
+          </button>
+          <button
+            type="button"
+            disabled={isSaving || isPublishing}
+            onClick={() => {
+              if (
+                window.confirm(
+                  "Restore the website back to your saved Safe Default Baseline? Current changes since the baseline will be reverted."
+                )
+              ) {
+                restoreBaseline();
+              }
+            }}
+            title="Restore website back to Safe Default Baseline"
+            className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold text-amber-300 hover:bg-slate-800 disabled:opacity-40 transition-colors"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            <span className="hidden xl:inline">Restore Default</span>
+          </button>
+        </div>
       </div>
 
       {/* Right: Draft Status, Discard, Publish, Exit */}

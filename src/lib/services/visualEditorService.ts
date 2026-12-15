@@ -13,19 +13,30 @@ import {
   ResolvedVisualOverride,
   UpsertVisualDraftInput,
   VisualEditorMode,
+  VisualHistoryAction,
+  VisualHistoryEntry,
+  VisualHistoryStatus,
+  VisualBaselineSnapshot,
 } from "@/types/visualEditor";
 
 const CACHE_TTL_MS = 60 * 1000; // 1 minute cache for published overrides
 
 const globalForVisual = globalThis as unknown as {
   __DRN_VISUAL_STORE__?: Map<string, VisualOverrideItem>;
+  __DRN_VISUAL_HISTORY__?: Map<string, VisualHistoryEntry>;
+  __DRN_VISUAL_BASELINE__?: VisualBaselineSnapshot | null;
 };
 
 const devVisualStore: Map<string, VisualOverrideItem> =
   globalForVisual.__DRN_VISUAL_STORE__ || new Map<string, VisualOverrideItem>();
+const devHistoryStore: Map<string, VisualHistoryEntry> =
+  globalForVisual.__DRN_VISUAL_HISTORY__ || new Map<string, VisualHistoryEntry>();
 
 if (!globalForVisual.__DRN_VISUAL_STORE__) {
   globalForVisual.__DRN_VISUAL_STORE__ = devVisualStore;
+}
+if (!globalForVisual.__DRN_VISUAL_HISTORY__) {
+  globalForVisual.__DRN_VISUAL_HISTORY__ = devHistoryStore;
 }
 
 /**
@@ -251,6 +262,15 @@ export async function upsertVisualDraft(
     }
   }
 
+  await recordHistoryEntry({
+    pagePath,
+    elementKey: input.elementKey,
+    action: "draft",
+    previousState: existing ? { ...existing } : null,
+    nextState: nextItem,
+    actor: input.updatedBy || "admin",
+  });
+
   invalidateFirestoreCache();
   return projectOverride(nextItem, "draft")!;
 }
@@ -421,14 +441,27 @@ export async function discardVisualDrafts(
  */
 export async function resetVisualOverride(
   rawPagePath: string,
-  elementKey: string
+  elementKey: string,
+  actorEmail = "admin"
 ): Promise<{ deleted: boolean }> {
   const pagePath = normalizePagePath(rawPagePath);
   const docId = buildOverrideDocId(pagePath, elementKey);
 
+  let previousState: VisualOverrideItem | null = devVisualStore.get(docId) || null;
+  const db = getAdminFirestore();
+  if (db && !previousState) {
+    try {
+      const snap = await db.collection(COLLECTIONS.VISUAL_OVERRIDES).doc(docId).get();
+      if (snap.exists) {
+        previousState = { ...(snap.data() as VisualOverrideItem), id: docId };
+      }
+    } catch (err) {
+      tripFirestoreQuotaBreaker(err);
+    }
+  }
+
   devVisualStore.delete(docId);
 
-  const db = getAdminFirestore();
   if (db) {
     try {
       await db.collection(COLLECTIONS.VISUAL_OVERRIDES).doc(docId).delete();
@@ -437,6 +470,310 @@ export async function resetVisualOverride(
     }
   }
 
+  if (previousState) {
+    await recordHistoryEntry({
+      pagePath,
+      elementKey,
+      action: "reset",
+      previousState,
+      nextState: null,
+      actor: actorEmail,
+    });
+  }
+
   revalidateTargetPaths(pagePath);
   return { deleted: true };
+}
+
+// ============================================================================
+// PERSISTENT HISTORY (UNDO / REDO) & SAFE DEFAULT BASELINE SNAPSHOTS
+// ============================================================================
+
+async function recordHistoryEntry(params: {
+  pagePath: string;
+  elementKey: string;
+  action: VisualHistoryAction;
+  previousState: VisualOverrideItem | null;
+  nextState: VisualOverrideItem | null;
+  actor: string;
+}): Promise<void> {
+  const now = Date.now();
+  const entry: VisualHistoryEntry = {
+    id: `vh_${now}_${Math.random().toString(36).slice(2, 8)}`,
+    seq: now,
+    pagePath: normalizePagePath(params.pagePath),
+    elementKey: params.elementKey,
+    action: params.action,
+    previousState: params.previousState,
+    nextState: params.nextState,
+    undone: false,
+    timestamp: new Date(now).toISOString(),
+    actor: params.actor,
+  };
+
+  devHistoryStore.set(entry.id, entry);
+
+  const db = getAdminFirestore();
+  if (db) {
+    try {
+      await db.collection(COLLECTIONS.VISUAL_OVERRIDE_HISTORY).doc(entry.id).set(entry);
+    } catch (err) {
+      tripFirestoreQuotaBreaker(err);
+    }
+  }
+}
+
+async function loadAllHistoryEntries(): Promise<VisualHistoryEntry[]> {
+  const db = getAdminFirestore();
+  if (db) {
+    try {
+      const snap = await db.collection(COLLECTIONS.VISUAL_OVERRIDE_HISTORY).get();
+      const entries: VisualHistoryEntry[] = [];
+      snap.forEach((doc) => {
+        const data = doc.data() as VisualHistoryEntry;
+        if (data && data.id) {
+          entries.push(data);
+          devHistoryStore.set(data.id, data);
+        }
+      });
+      return entries.sort((a, b) => a.seq - b.seq);
+    } catch (err) {
+      tripFirestoreQuotaBreaker(err);
+    }
+  }
+  return Array.from(devHistoryStore.values()).sort((a, b) => a.seq - b.seq);
+}
+
+export async function getVisualHistoryStatus(
+  rawPagePath?: string
+): Promise<VisualHistoryStatus> {
+  const pagePath = rawPagePath ? normalizePagePath(rawPagePath) : undefined;
+  const all = await loadAllHistoryEntries();
+  const scoped = pagePath
+    ? all.filter((e) => e.pagePath === pagePath || e.pagePath === "*")
+    : all;
+
+  const canUndo = scoped.some((e) => !e.undone);
+  const canRedo = scoped.some((e) => e.undone);
+  const totalChanges = scoped.filter((e) => !e.undone).length;
+
+  let baseline = globalForVisual.__DRN_VISUAL_BASELINE__ || null;
+  const db = getAdminFirestore();
+  if (db && !baseline) {
+    try {
+      const snap = await db.collection(COLLECTIONS.VISUAL_EDITOR_BASELINES).doc("default").get();
+      if (snap.exists) {
+        baseline = snap.data() as VisualBaselineSnapshot;
+        globalForVisual.__DRN_VISUAL_BASELINE__ = baseline;
+      }
+    } catch (err) {
+      tripFirestoreQuotaBreaker(err);
+    }
+  }
+
+  return {
+    canUndo,
+    canRedo,
+    totalChanges,
+    hasBaseline: Boolean(baseline),
+    baselineSavedAt: baseline?.savedAt,
+  };
+}
+
+async function applyOverrideSnapshotState(
+  pagePath: string,
+  elementKey: string,
+  state: VisualOverrideItem | null
+): Promise<void> {
+  const docId = buildOverrideDocId(pagePath, elementKey);
+  const db = getAdminFirestore();
+
+  if (state === null) {
+    devVisualStore.delete(docId);
+    if (db) {
+      try {
+        await db.collection(COLLECTIONS.VISUAL_OVERRIDES).doc(docId).delete();
+      } catch (err) {
+        tripFirestoreQuotaBreaker(err);
+      }
+    }
+  } else {
+    const clean = stripUndefined({ ...state, id: docId });
+    devVisualStore.set(docId, clean);
+    if (db) {
+      try {
+        await db.collection(COLLECTIONS.VISUAL_OVERRIDES).doc(docId).set(clean);
+      } catch (err) {
+        tripFirestoreQuotaBreaker(err);
+      }
+    }
+  }
+
+  revalidateTargetPaths(pagePath);
+}
+
+export async function undoLastVisualChange(
+  rawPagePath?: string
+): Promise<{ undone: boolean; elementKey?: string }> {
+  const pagePath = rawPagePath ? normalizePagePath(rawPagePath) : undefined;
+  const all = await loadAllHistoryEntries();
+  const candidates = all.filter(
+    (e) => !e.undone && (!pagePath || e.pagePath === pagePath || e.pagePath === "*")
+  );
+
+  const target = candidates[candidates.length - 1];
+  if (!target) {
+    return { undone: false };
+  }
+
+  await applyOverrideSnapshotState(target.pagePath, target.elementKey, target.previousState);
+
+  const updatedEntry: VisualHistoryEntry = { ...target, undone: true };
+  devHistoryStore.set(target.id, updatedEntry);
+  const db = getAdminFirestore();
+  if (db) {
+    try {
+      await db
+        .collection(COLLECTIONS.VISUAL_OVERRIDE_HISTORY)
+        .doc(target.id)
+        .set({ undone: true }, { merge: true });
+    } catch (err) {
+      tripFirestoreQuotaBreaker(err);
+    }
+  }
+
+  return { undone: true, elementKey: target.elementKey };
+}
+
+export async function redoLastVisualChange(
+  rawPagePath?: string
+): Promise<{ redone: boolean; elementKey?: string }> {
+  const pagePath = rawPagePath ? normalizePagePath(rawPagePath) : undefined;
+  const all = await loadAllHistoryEntries();
+  const candidates = all.filter(
+    (e) => e.undone && (!pagePath || e.pagePath === pagePath || e.pagePath === "*")
+  );
+
+  // Redo the earliest undone entry after current active tip
+  const target = candidates[0];
+  if (!target) {
+    return { redone: false };
+  }
+
+  await applyOverrideSnapshotState(target.pagePath, target.elementKey, target.nextState);
+
+  const updatedEntry: VisualHistoryEntry = { ...target, undone: false };
+  devHistoryStore.set(target.id, updatedEntry);
+  const db = getAdminFirestore();
+  if (db) {
+    try {
+      await db
+        .collection(COLLECTIONS.VISUAL_OVERRIDE_HISTORY)
+        .doc(target.id)
+        .set({ undone: false }, { merge: true });
+    } catch (err) {
+      tripFirestoreQuotaBreaker(err);
+    }
+  }
+
+  return { redone: true, elementKey: target.elementKey };
+}
+
+/**
+ * Locks all current visual overrides as the safe "Default Baseline" snapshot.
+ */
+export async function saveBaselineSnapshot(
+  actorEmail = "admin"
+): Promise<{ savedCount: number; savedAt: string }> {
+  const db = getAdminFirestore();
+  let items: VisualOverrideItem[] = [];
+
+  if (db) {
+    try {
+      const snap = await db.collection(COLLECTIONS.VISUAL_OVERRIDES).get();
+      snap.forEach((doc) => {
+        items.push({ ...(doc.data() as VisualOverrideItem), id: doc.id });
+      });
+    } catch (err) {
+      tripFirestoreQuotaBreaker(err);
+      items = Array.from(devVisualStore.values());
+    }
+  } else {
+    items = Array.from(devVisualStore.values());
+  }
+
+  const savedAt = new Date().toISOString();
+  const baseline: VisualBaselineSnapshot = {
+    id: "default",
+    savedAt,
+    savedBy: actorEmail,
+    items,
+  };
+
+  globalForVisual.__DRN_VISUAL_BASELINE__ = baseline;
+
+  if (db) {
+    try {
+      await db.collection(COLLECTIONS.VISUAL_EDITOR_BASELINES).doc("default").set(baseline);
+    } catch (err) {
+      tripFirestoreQuotaBreaker(err);
+    }
+  }
+
+  return { savedCount: items.length, savedAt };
+}
+
+/**
+ * Restores the entire website's visual overrides back to the saved Safe Default Baseline.
+ */
+export async function restoreBaselineSnapshot(): Promise<{
+  restoredCount: number;
+  hasBaseline: boolean;
+}> {
+  let baseline = globalForVisual.__DRN_VISUAL_BASELINE__ || null;
+  const db = getAdminFirestore();
+
+  if (db && !baseline) {
+    try {
+      const snap = await db.collection(COLLECTIONS.VISUAL_EDITOR_BASELINES).doc("default").get();
+      if (snap.exists) {
+        baseline = snap.data() as VisualBaselineSnapshot;
+        globalForVisual.__DRN_VISUAL_BASELINE__ = baseline;
+      }
+    } catch (err) {
+      tripFirestoreQuotaBreaker(err);
+    }
+  }
+
+  // Delete all current overrides, then re-apply baseline items (if any)
+  const baselineItems = baseline?.items || [];
+  devVisualStore.clear();
+  for (const item of baselineItems) {
+    devVisualStore.set(item.id, item);
+  }
+
+  if (db) {
+    try {
+      const existingSnap = await db.collection(COLLECTIONS.VISUAL_OVERRIDES).get();
+      const batch = db.batch();
+      existingSnap.forEach((doc) => {
+        batch.delete(doc.ref);
+      });
+      for (const item of baselineItems) {
+        batch.set(
+          db.collection(COLLECTIONS.VISUAL_OVERRIDES).doc(item.id),
+          stripUndefined({ ...item })
+        );
+      }
+      await batch.commit();
+    } catch (err) {
+      tripFirestoreQuotaBreaker(err);
+    }
+  }
+
+  revalidateTargetPaths();
+  return {
+    restoredCount: baselineItems.length,
+    hasBaseline: Boolean(baseline),
+  };
 }

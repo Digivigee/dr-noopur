@@ -292,6 +292,7 @@ export default function CommunityInitiativesSection() {
               {/* Image Frame */}
               <div className="relative aspect-[4/3] w-full bg-[#FFF8F9] overflow-hidden">
                 <Image
+                  data-edit-key={`community-img-${item.id}`}
                   src={item.image}
                   alt={item.title}
                   fill
@@ -299,22 +300,28 @@ export default function CommunityInitiativesSection() {
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                 />
                 
-                {/* Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent opacity-90 group-hover:opacity-100 transition-opacity" />
+                {/* Gradient Overlay (pointer-events-none so image stays 100% clickable in Visual Editor) */}
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent opacity-90 group-hover:opacity-100 transition-opacity pointer-events-none" />
                 
                 {/* Zoom Icon */}
-                <div className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center text-slate-800 opacity-0 group-hover:opacity-100 transition-opacity shadow-sm">
+                <div className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center text-slate-800 opacity-0 group-hover:opacity-100 transition-opacity shadow-sm pointer-events-none">
                   <ZoomIn className="w-4 h-4 text-[#88213B]" />
                 </div>
 
                 {/* Badge Tag */}
-                <span className="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wider text-white bg-slate-900/70 backdrop-blur-md px-2.5 py-0.5 rounded-full border border-white/20">
+                <span
+                  data-edit-key={`community-badge-${item.id}`}
+                  className="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wider text-white bg-slate-900/70 backdrop-blur-md px-2.5 py-0.5 rounded-full border border-white/20"
+                >
                   {item.badge}
                 </span>
 
                 {/* Title Overlay */}
                 <div className="absolute bottom-2.5 left-3 right-3 text-white">
-                  <h3 className="font-serif text-xs sm:text-[13.5px] font-bold line-clamp-2 drop-shadow leading-snug">
+                  <h3
+                    data-edit-key={`community-title-${item.id}`}
+                    className="font-serif text-xs sm:text-[13.5px] font-bold line-clamp-2 drop-shadow leading-snug"
+                  >
                     {item.title}
                   </h3>
                 </div>
@@ -322,7 +329,10 @@ export default function CommunityInitiativesSection() {
 
               {/* Bottom Body */}
               <div className="p-3.5 sm:p-4 bg-white flex-1 flex flex-col justify-between">
-                <p className="text-[11.5px] sm:text-xs text-slate-600 leading-relaxed line-clamp-3">
+                <p
+                  data-edit-key={`community-desc-${item.id}`}
+                  className="text-[11.5px] sm:text-xs text-slate-600 leading-relaxed line-clamp-3"
+                >
                   {item.description}
                 </p>
                 <div className="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-[#88213B]">

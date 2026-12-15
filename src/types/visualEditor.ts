@@ -97,3 +97,33 @@ export interface UpsertVisualDraftInput {
   sectionLayout?: SectionLayoutConfig;
   updatedBy?: string;
 }
+
+export type VisualHistoryAction = "draft" | "publish" | "reset";
+
+export interface VisualHistoryEntry {
+  id: string;
+  seq: number;
+  pagePath: string;
+  elementKey: string;
+  action: VisualHistoryAction;
+  previousState: VisualOverrideItem | null;
+  nextState: VisualOverrideItem | null;
+  undone: boolean;
+  timestamp: string;
+  actor: string;
+}
+
+export interface VisualHistoryStatus {
+  canUndo: boolean;
+  canRedo: boolean;
+  totalChanges: number;
+  hasBaseline: boolean;
+  baselineSavedAt?: string;
+}
+
+export interface VisualBaselineSnapshot {
+  id: string;
+  savedAt: string;
+  savedBy: string;
+  items: VisualOverrideItem[];
+}

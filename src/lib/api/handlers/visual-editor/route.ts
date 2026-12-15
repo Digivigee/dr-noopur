@@ -10,6 +10,11 @@ import {
   discardVisualDrafts,
   resetVisualOverride,
   normalizePagePath,
+  getVisualHistoryStatus,
+  undoLastVisualChange,
+  redoLastVisualChange,
+  saveBaselineSnapshot,
+  restoreBaselineSnapshot,
 } from "@/lib/services/visualEditorService";
 
 const MAX_UPLOAD_BYTES = 10 * 1024 * 1024; // 10MB
@@ -85,6 +90,20 @@ const postActionSchema = z.discriminatedUnion("action", [
     action: z.literal("batch-draft"),
     items: z.array(draftItemSchema).min(1).max(100),
   }),
+  z.object({
+    action: z.literal("undo"),
+    pagePath: z.string().optional(),
+  }),
+  z.object({
+    action: z.literal("redo"),
+    pagePath: z.string().optional(),
+  }),
+  z.object({
+    action: z.literal("save-baseline"),
+  }),
+  z.object({
+    action: z.literal("restore-baseline"),
+  }),
 ]);
 
 /**
@@ -106,6 +125,8 @@ export async function GET(request: NextRequest) {
     const pagePath = normalizePagePath(pageParam);
     const items = await getVisualOverridesForPage(pagePath, modeParam);
     const pendingDraftCount = items.filter((item) => item.hasDraftChanges).length;
+    const history =
+      modeParam === "draft" ? await getVisualHistoryStatus(pagePath) : undefined;
 
     return NextResponse.json(
       {
@@ -113,6 +134,7 @@ export async function GET(request: NextRequest) {
         pagePath,
         mode: modeParam,
         pendingDraftCount,
+        history,
         items,
       },
       {
@@ -333,6 +355,42 @@ export async function POST(request: NextRequest) {
         success: true,
         action: "batch-draft",
         items: savedItems,
+      });
+    }
+
+    if (payload.action === "undo") {
+      const result = await undoLastVisualChange(payload.pagePath);
+      return NextResponse.json({
+        success: true,
+        action: "undo",
+        ...result,
+      });
+    }
+
+    if (payload.action === "redo") {
+      const result = await redoLastVisualChange(payload.pagePath);
+      return NextResponse.json({
+        success: true,
+        action: "redo",
+        ...result,
+      });
+    }
+
+    if (payload.action === "save-baseline") {
+      const result = await saveBaselineSnapshot(guard.user?.email || "admin");
+      return NextResponse.json({
+        success: true,
+        action: "save-baseline",
+        ...result,
+      });
+    }
+
+    if (payload.action === "restore-baseline") {
+      const result = await restoreBaselineSnapshot();
+      return NextResponse.json({
+        success: true,
+        action: "restore-baseline",
+        ...result,
       });
     }
 

@@ -22,24 +22,36 @@ export interface ClinicLocationCardProps {
   className?: string;
 }
 
-// Coordinates for Marengo CIMS Hospital, Sola, Ahmedabad
-const CIMS_COORDS = {
-  lat: 23.0768,
-  lng: 72.5074,
-};
+const LOCATIONS = {
+  cims: {
+    id: "cims",
+    tabLabel: "1. Marengo CIMS",
+    title: "Marengo CIMS Hospital",
+    subtitle: "Ahmedabad, Gujarat",
+    address: "Marengo CIMS Hospital, Off Science City Road, Sola, Ahmedabad – 380060",
+    embedUrl: `https://maps.google.com/maps?q=${encodeURIComponent(
+      "Marengo CIMS Hospital, Off Science City Road, Sola, Ahmedabad, Gujarat 380060"
+    )}&t=&z=15&ie=UTF8&iwloc=&output=embed`,
+    directionsUrl: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+      "Marengo CIMS Hospital, Off Science City Road, Sola, Ahmedabad, Gujarat 380060"
+    )}`,
+    coords: { lat: 23.0768, lng: 72.5074 },
+  },
+  clinic2: {
+    id: "clinic2",
+    tabLabel: "2. Second Clinic",
+    title: "Dr. Noopur Patel Breast Clinic",
+    subtitle: "Ahmedabad, Gujarat",
+    address: "Dr. Noopur Patel | Breast Cancer Surgeon, Ahmedabad, Gujarat",
+    embedUrl: `https://maps.google.com/maps?q=${encodeURIComponent(
+      "Dr. Noopur Patel Breast Cancer Surgeon Ahmedabad Gujarat"
+    )}&t=&z=14&ie=UTF8&iwloc=&output=embed`,
+    directionsUrl: "https://share.google/DlbaDfXoVaXGCrLKL",
+    coords: { lat: 23.0225, lng: 72.5714 },
+  },
+} as const;
 
-const CLINIC_ADDRESS =
-  "Marengo CIMS Hospital, Off Science City Road, Sola, Ahmedabad – 380060";
-
-const MAP_QUERY = encodeURIComponent(
-  "Marengo CIMS Hospital, Off Science City Road, Sola, Ahmedabad, Gujarat 380060"
-);
-
-// High quality embedded Google Map
-const EMBED_URL = `https://maps.google.com/maps?q=${MAP_QUERY}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
-
-// Standard Google Maps directions endpoint
-const DEFAULT_DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${MAP_QUERY}`;
+type LocationKey = keyof typeof LOCATIONS;
 
 // Haversine formula for calculating distance
 function calculateHaversineDistance(
@@ -64,6 +76,7 @@ function calculateHaversineDistance(
 export default function ClinicLocationCard({
   className = "",
 }: ClinicLocationCardProps) {
+  const [selectedLoc, setSelectedLoc] = useState<LocationKey>("cims");
   const [activeTab, setActiveTab] = useState<"map" | "photo">("map");
   const [copied, setCopied] = useState(false);
   const [distanceInfo, setDistanceInfo] = useState<{
@@ -74,11 +87,13 @@ export default function ClinicLocationCard({
   const [isLocating, setIsLocating] = useState(false);
   const [locationError, setLocationError] = useState<string | null>(null);
 
+  const activeLocation = LOCATIONS[selectedLoc];
+
   // Copy Address Handler
   const handleCopyAddress = async () => {
     if (typeof navigator !== "undefined" && navigator.clipboard) {
       try {
-        await navigator.clipboard.writeText(CLINIC_ADDRESS);
+        await navigator.clipboard.writeText(activeLocation.address);
         setCopied(true);
         setTimeout(() => setCopied(false), 2500);
       } catch (err) {
@@ -104,14 +119,16 @@ export default function ClinicLocationCard({
         const dist = calculateHaversineDistance(
           userLat,
           userLng,
-          CIMS_COORDS.lat,
-          CIMS_COORDS.lng
+          activeLocation.coords.lat,
+          activeLocation.coords.lng
         );
 
         // Estimate driving minutes (assuming 25-30 km/h average city transit speed + buffer)
         const estMins = Math.max(5, Math.round((dist / 28) * 60));
 
-        const liveDirectionsUrl = `https://www.google.com/maps/dir/?api=1&origin=${userLat},${userLng}&destination=${MAP_QUERY}`;
+        const liveDirectionsUrl = `https://www.google.com/maps/dir/?api=1&origin=${userLat},${userLng}&destination=${encodeURIComponent(
+          activeLocation.address
+        )}`;
 
         setDistanceInfo({
           distanceKm: dist,
@@ -134,26 +151,59 @@ export default function ClinicLocationCard({
 
   const activeDirectionsUrl = distanceInfo
     ? distanceInfo.directionsUrl
-    : DEFAULT_DIRECTIONS_URL;
+    : activeLocation.directionsUrl;
 
   return (
     <div
       className={`bg-white border border-[#F5D6DE] rounded-3xl p-5 sm:p-7 shadow-xs space-y-4 ${className}`}
     >
+      {/* Dual Practice Location Switcher */}
+      <div className="flex items-center gap-1.5 p-1 bg-[#FAF7F8] border border-[#F5D6DE] rounded-xl text-xs font-bold">
+        {(Object.keys(LOCATIONS) as LocationKey[]).map((key) => {
+          const loc = LOCATIONS[key];
+          return (
+            <button
+              key={loc.id}
+              type="button"
+              onClick={() => {
+                setSelectedLoc(key);
+                setDistanceInfo(null);
+              }}
+              className={`flex-1 py-2 px-3 rounded-lg transition-all cursor-pointer ${
+                selectedLoc === key
+                  ? "bg-[#88213B] text-white shadow-xs"
+                  : "text-slate-600 hover:text-slate-900"
+              }`}
+            >
+              <span data-edit-key={`clinic-loc-tab-${loc.id}`}>{loc.tabLabel}</span>
+            </button>
+          );
+        })}
+      </div>
+
       {/* Header */}
       <div className="flex items-start justify-between gap-3">
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-[#D84C70]">
             <MapPin className="w-5 h-5 flex-shrink-0" />
-            <h3 className="font-serif text-[19px] sm:text-[20px] font-bold text-[#1A202C]">
-              Clinic Location
+            <h3
+              data-edit-key={`clinic-loc-title-${activeLocation.id}`}
+              className="font-serif text-[19px] sm:text-[20px] font-bold text-[#1A202C]"
+            >
+              {activeLocation.title}
             </h3>
           </div>
-          <p className="text-[13.5px] font-semibold text-slate-800">
-            Ahmedabad, Gujarat
+          <p
+            data-edit-key={`clinic-loc-sub-${activeLocation.id}`}
+            className="text-[13.5px] font-semibold text-slate-800"
+          >
+            {activeLocation.subtitle}
           </p>
-          <p className="text-[12.5px] text-slate-600 leading-relaxed">
-            Marengo CIMS Hospital, Off Science City Road, Sola, Ahmedabad – 380060
+          <p
+            data-edit-key={`clinic-loc-addr-${activeLocation.id}`}
+            className="text-[12.5px] text-slate-600 leading-relaxed"
+          >
+            {activeLocation.address}
           </p>
         </div>
 
@@ -212,8 +262,9 @@ export default function ClinicLocationCard({
           <>
             {/* Live Interactive Google Maps Iframe */}
             <iframe
-              title="Marengo CIMS Hospital Clinic Location - Dr. Noopur Patel"
-              src={EMBED_URL}
+              key={activeLocation.id}
+              title={`${activeLocation.title} - Dr. Noopur Patel`}
+              src={activeLocation.embedUrl}
               width="100%"
               height="100%"
               style={{ border: 0 }}
@@ -226,7 +277,7 @@ export default function ClinicLocationCard({
             <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-white/95 backdrop-blur-xs border border-rose-200/80 shadow-xs flex items-center gap-1.5 pointer-events-none">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               <span className="text-[11px] font-bold text-slate-800">
-                Marengo CIMS Hospital
+                {activeLocation.title}
               </span>
             </div>
           </>

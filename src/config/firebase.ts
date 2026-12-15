@@ -35,6 +35,8 @@ export const COLLECTIONS = {
   INSTAGRAM_POSTS: "instagramPosts",
   IMAGE_SLOTS: "imageSlots",
   VISUAL_OVERRIDES: "visual_overrides",
+  VISUAL_OVERRIDE_HISTORY: "visual_override_history",
+  VISUAL_EDITOR_BASELINES: "visual_editor_baselines",
 } as const;
 
 export type CollectionName = (typeof COLLECTIONS)[keyof typeof COLLECTIONS];

@@ -227,21 +227,66 @@ export default function DoctorHero({
                   </div>
                 )}
 
-                {/* 7. Hospital Practice Location & OPD Timings Badge */}
-                <div className="space-y-1.5 pt-1">
-                  <div className="flex items-center gap-2 text-[12px] sm:text-[13px] text-slate-700 font-medium">
-                    <MapPin className="w-4 h-4 text-[#D84C70] shrink-0" />
-                    <span>Marengo CIMS Hospital, Off Science City Road, Sola, Ahmedabad</span>
+                {/* 7. Dual Hospital Practice Locations & OPD Timings (2 Clean Cards) */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                  {/* Hospital Container 1: Marengo CIMS */}
+                  <div className="p-3 rounded-2xl bg-white/90 border border-[#F5CAD5] shadow-2xs space-y-1.5">
+                    <div className="flex items-start gap-2 text-[12px] text-slate-800 font-semibold leading-snug">
+                      <MapPin className="w-4 h-4 text-[#D84C70] shrink-0 mt-0.5" />
+                      <span data-edit-key="hero-hosp-1-name">
+                        Marengo CIMS Hospital, Off Science City Road, Sola, Ahmedabad
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-600 pl-6">
+                      <span data-edit-key="hero-hosp-1-opd-label" className="font-bold text-slate-800">
+                        OPD:
+                      </span>
+                      <span
+                        data-edit-key="hero-hosp-1-morning"
+                        className="bg-[#FFF5F7] px-2 py-0.5 rounded-full border border-[#F5CAD5] font-semibold text-[#88213B]"
+                      >
+                        10:00 AM – 2:00 PM
+                      </span>
+                      <span
+                        data-edit-key="hero-hosp-1-evening"
+                        className="bg-[#FFF5F7] px-2 py-0.5 rounded-full border border-[#F5CAD5] font-semibold text-[#88213B]"
+                      >
+                        2:00 PM – 6:00 PM
+                      </span>
+                      <span data-edit-key="hero-hosp-1-days" className="text-slate-500 font-medium">
+                        (Mon – Sat)
+                      </span>
+                    </div>
                   </div>
-                  <div className="flex flex-wrap items-center gap-2 text-[11.5px] sm:text-[12px] text-slate-600 pl-6">
-                    <span className="font-bold text-slate-800">OPD Timings:</span>
-                    <span className="bg-white px-2.5 py-0.5 rounded-full border border-[#F5CAD5] font-semibold text-[#88213B] shadow-2xs">
-                      Morning: 10:00 AM – 2:00 PM
-                    </span>
-                    <span className="bg-white px-2.5 py-0.5 rounded-full border border-[#F5CAD5] font-semibold text-[#88213B] shadow-2xs">
-                      Evening: 2:00 PM – 6:00 PM
-                    </span>
-                    <span className="text-slate-500 font-medium">(Mon – Sat)</span>
+
+                  {/* Hospital Container 2: Second Practice Location */}
+                  <div className="p-3 rounded-2xl bg-white/90 border border-[#F5CAD5] shadow-2xs space-y-1.5">
+                    <div className="flex items-start gap-2 text-[12px] text-slate-800 font-semibold leading-snug">
+                      <MapPin className="w-4 h-4 text-[#D84C70] shrink-0 mt-0.5" />
+                      <span data-edit-key="hero-hosp-2-name">
+                        Second Clinic / Hospital, Ahmedabad, Gujarat
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-600 pl-6">
+                      <span data-edit-key="hero-hosp-2-opd-label" className="font-bold text-slate-800">
+                        OPD:
+                      </span>
+                      <span
+                        data-edit-key="hero-hosp-2-morning"
+                        className="bg-[#FFF5F7] px-2 py-0.5 rounded-full border border-[#F5CAD5] font-semibold text-[#88213B]"
+                      >
+                        10:00 AM – 2:00 PM
+                      </span>
+                      <span
+                        data-edit-key="hero-hosp-2-evening"
+                        className="bg-[#FFF5F7] px-2 py-0.5 rounded-full border border-[#F5CAD5] font-semibold text-[#88213B]"
+                      >
+                        2:00 PM – 6:00 PM
+                      </span>
+                      <span data-edit-key="hero-hosp-2-days" className="text-slate-500 font-medium">
+                        (Mon – Sat)
+                      </span>
+                    </div>
                   </div>
                 </div>
 

@@ -1044,10 +1044,13 @@ export function VisualEditorProvider({
 
     setIsSaving(true);
     try {
-      await saveSectionLayoutDraft({
-        ...currentLayout,
-        removed: [],
-      });
+      await saveSectionLayoutDraft(
+        {
+          ...currentLayout,
+          removed: [],
+        },
+        "Restored hidden sections"
+      );
       await fetch("/api/visual-editor", {
         method: "POST",
         headers: { "Content-Type": "application/json" },

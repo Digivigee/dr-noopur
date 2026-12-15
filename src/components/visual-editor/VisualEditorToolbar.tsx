@@ -47,6 +47,7 @@ export default function VisualEditorToolbar() {
     isEditMode,
     currentPagePath,
     pendingDraftCount,
+    removedSectionsCount,
     historyStatus,
     isSaving,
     isPublishing,
@@ -58,6 +59,7 @@ export default function VisualEditorToolbar() {
     redoLast,
     saveBaseline,
     restoreBaseline,
+    restoreRemovedSections,
   } = useVisualEditor();
 
   if (!isEditMode) return null;
@@ -222,6 +224,19 @@ export default function VisualEditorToolbar() {
             <CheckCircle2 className="w-3.5 h-3.5" />
             Live Synced
           </span>
+        )}
+
+        {removedSectionsCount > 0 && (
+          <button
+            type="button"
+            disabled={isSaving || isPublishing}
+            onClick={restoreRemovedSections}
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shadow-xs transition-colors disabled:opacity-50"
+            title="Restore hidden or removed sections on this page"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            <span>Restore Hidden ({removedSectionsCount})</span>
+          </button>
         )}
 
         {pendingDraftCount > 0 && (

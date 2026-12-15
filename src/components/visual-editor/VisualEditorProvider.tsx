@@ -60,6 +60,7 @@ interface VisualEditorContextValue {
   currentPagePath: string;
   overrides: ResolvedVisualOverride[];
   pendingDraftCount: number;
+  removedSectionsCount: number;
   historyStatus: VisualHistoryStatus;
   isSaving: boolean;
   isPublishing: boolean;
@@ -71,6 +72,7 @@ interface VisualEditorContextValue {
   redoLast: () => Promise<void>;
   saveBaseline: () => Promise<void>;
   restoreBaseline: () => Promise<void>;
+  restoreRemovedSections: () => Promise<void>;
   refreshOverrides: () => Promise<void>;
   toastMessage: string | null;
 }
@@ -87,6 +89,7 @@ const VisualEditorContext = createContext<VisualEditorContextValue>({
   currentPagePath: "/",
   overrides: [],
   pendingDraftCount: 0,
+  removedSectionsCount: 0,
   historyStatus: DEFAULT_HISTORY_STATUS,
   isSaving: false,
   isPublishing: false,
@@ -98,6 +101,7 @@ const VisualEditorContext = createContext<VisualEditorContextValue>({
   redoLast: async () => {},
   saveBaseline: async () => {},
   restoreBaseline: async () => {},
+  restoreRemovedSections: async () => {},
   refreshOverrides: async () => {},
   toastMessage: null,
 });
@@ -1028,6 +1032,40 @@ export function VisualEditorProvider({
     }
   }, [currentPagePath, showToast]);
 
+  const sectionLayoutOverride = overrides.find(
+    (o) => o.elementKey === "__page_sections__" && o.type === "section_layout"
+  );
+  const removedSectionsCount =
+    sectionLayoutOverride?.sectionLayout?.removed?.length || 0;
+
+  const restoreRemovedSections = useCallback(async () => {
+    const currentLayout = getCurrentSectionLayout();
+    if (!currentLayout.removed || currentLayout.removed.length === 0) return;
+
+    setIsSaving(true);
+    try {
+      await saveSectionLayoutDraft({
+        ...currentLayout,
+        removed: [],
+      });
+      await fetch("/api/visual-editor", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "publish",
+          pagePath: currentPagePath,
+        }),
+      });
+      try {
+        localStorage.removeItem(`ve_published_v1:${currentPagePath}`);
+        localStorage.setItem("drn_visual_editor_sync_ts", String(Date.now()));
+      } catch {}
+      window.location.reload();
+    } finally {
+      setIsSaving(false);
+    }
+  }, [getCurrentSectionLayout, saveSectionLayoutDraft, currentPagePath]);
+
   const pendingDraftCount = overrides.filter((o) => o.hasDraftChanges).length;
 
   return (
@@ -1037,6 +1075,7 @@ export function VisualEditorProvider({
         currentPagePath,
         overrides,
         pendingDraftCount,
+        removedSectionsCount,
         historyStatus,
         isSaving,
         isPublishing,
@@ -1048,6 +1087,7 @@ export function VisualEditorProvider({
         redoLast,
         saveBaseline,
         restoreBaseline,
+        restoreRemovedSections,
         refreshOverrides,
         toastMessage,
       }}

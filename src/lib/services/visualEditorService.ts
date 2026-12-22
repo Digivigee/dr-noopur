@@ -4,8 +4,8 @@ import { getAdminFirestore } from "@/lib/firebase/admin";
 import { COLLECTIONS } from "@/config/firebase";
 import { revalidateWebsitePages } from "@/lib/services/cmsService";
 import {
-  cachedFirestoreRead,
   invalidateFirestoreCache,
+  isFirestoreQuotaExhausted,
   tripFirestoreQuotaBreaker,
 } from "@/lib/utils/firestoreCache";
 import {
@@ -18,8 +18,6 @@ import {
   VisualHistoryStatus,
   VisualBaselineSnapshot,
 } from "@/types/visualEditor";
-
-const CACHE_TTL_MS = 60 * 1000; // 1 minute cache for published overrides
 
 const globalForVisual = globalThis as unknown as {
   __DRN_VISUAL_STORE__?: Map<string, VisualOverrideItem>;
@@ -153,7 +151,6 @@ export async function getVisualOverridesForPage(
   mode: VisualEditorMode = "published"
 ): Promise<ResolvedVisualOverride[]> {
   const pagePath = normalizePagePath(rawPagePath);
-  const cacheKey = `visual_overrides:${mode}:${pagePath}`;
 
   const fetchRawItems = async (): Promise<VisualOverrideItem[]> => {
     const db = getAdminFirestore();
@@ -185,11 +182,16 @@ export async function getVisualOverridesForPage(
       (item) => item.pagePath === pagePath || item.pagePath === "*"
     );
 
+  // Always read directly from Firestore when quota allows so serverless instances
+  // on Vercel never serve stale published overrides after a Publish Live action.
+  if (isFirestoreQuotaExhausted()) {
+    return fallback()
+      .map((item) => projectOverride(item, mode))
+      .filter((item): item is ResolvedVisualOverride => item !== null);
+  }
+
   try {
-    const rawItems =
-      mode === "published"
-        ? await cachedFirestoreRead(cacheKey, CACHE_TTL_MS, fetchRawItems, fallback)
-        : await fetchRawItems();
+    const rawItems = await fetchRawItems();
 
     return rawItems
       .map((item) => projectOverride(item, mode))

@@ -186,42 +186,42 @@ export default function DoctorHero({
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5 pt-3 border-t border-[#F5CAD5]/70">
                     {stats.stat1Value && (
                       <div className="p-2 sm:p-2.5 rounded-xl bg-white/90 border border-[#F5CAD5] shadow-2xs">
-                        <div className="text-[14px] sm:text-[16px] font-black text-slate-900 leading-none">
+                        <p data-edit-key="hero-stat-1-value" className="text-[14px] sm:text-[16px] font-black text-slate-900 leading-none">
                           {stats.stat1Value}
-                        </div>
-                        <div className="text-[10px] text-slate-600 font-medium mt-1 leading-tight line-clamp-2">
+                        </p>
+                        <p data-edit-key="hero-stat-1-label" className="text-[10px] text-slate-600 font-medium mt-1 leading-tight line-clamp-2">
                           {stats.stat1Label}
-                        </div>
+                        </p>
                       </div>
                     )}
                     {stats.stat2Value && (
                       <div className="p-2 sm:p-2.5 rounded-xl bg-white/90 border border-[#F5CAD5] shadow-2xs">
-                        <div className="text-[14px] sm:text-[16px] font-black text-[#D84C70] leading-none">
+                        <p data-edit-key="hero-stat-2-value" className="text-[14px] sm:text-[16px] font-black text-[#D84C70] leading-none">
                           {stats.stat2Value}
-                        </div>
-                        <div className="text-[10px] text-slate-600 font-medium mt-1 leading-tight line-clamp-2">
+                        </p>
+                        <p data-edit-key="hero-stat-2-label" className="text-[10px] text-slate-600 font-medium mt-1 leading-tight line-clamp-2">
                           {stats.stat2Label}
-                        </div>
+                        </p>
                       </div>
                     )}
                     {stats.stat3Value && (
                       <div className="hidden sm:block p-2 sm:p-2.5 rounded-xl bg-white/90 border border-[#F5CAD5] shadow-2xs">
-                        <div className="text-[14px] sm:text-[16px] font-black text-slate-900 leading-none">
+                        <p data-edit-key="hero-stat-3-value" className="text-[14px] sm:text-[16px] font-black text-slate-900 leading-none">
                           {stats.stat3Value}
-                        </div>
-                        <div className="text-[10px] text-slate-600 font-medium mt-1 leading-tight line-clamp-2">
+                        </p>
+                        <p data-edit-key="hero-stat-3-label" className="text-[10px] text-slate-600 font-medium mt-1 leading-tight line-clamp-2">
                           {stats.stat3Label}
-                        </div>
+                        </p>
                       </div>
                     )}
                     {stats.stat4Value && (
                       <div className="hidden sm:block p-2 sm:p-2.5 rounded-xl bg-white/90 border border-[#F5CAD5] shadow-2xs">
-                        <div className="text-[14px] sm:text-[16px] font-black text-slate-900 leading-none">
+                        <p data-edit-key="hero-stat-4-value" className="text-[14px] sm:text-[16px] font-black text-slate-900 leading-none">
                           {stats.stat4Value}
-                        </div>
-                        <div className="text-[10px] text-slate-600 font-medium mt-1 leading-tight line-clamp-2">
+                        </p>
+                        <p data-edit-key="hero-stat-4-label" className="text-[10px] text-slate-600 font-medium mt-1 leading-tight line-clamp-2">
                           {stats.stat4Label}
-                        </div>
+                        </p>
                       </div>
                     )}
                   </div>

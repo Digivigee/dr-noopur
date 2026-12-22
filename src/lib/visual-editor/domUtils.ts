@@ -166,7 +166,15 @@ export function findEditableTextTarget(rawTarget: EventTarget | null): HTMLEleme
 
   let current: Element | null = rawTarget;
   while (current && current !== document.body) {
-    if (EDITABLE_TEXT_TAGS.has(current.tagName)) {
+    const isExplicitlyEditable = current.hasAttribute("data-edit-key");
+    const isLeafTextDiv =
+      current.tagName === "DIV" && current.children.length === 0;
+
+    if (
+      EDITABLE_TEXT_TAGS.has(current.tagName) ||
+      isExplicitlyEditable ||
+      isLeafTextDiv
+    ) {
       const htmlEl = current as HTMLElement;
       const text = (htmlEl.innerText || "").trim();
       if (!text) {
@@ -347,6 +355,12 @@ export function applySingleOverrideToElement(
   } else {
     if (override.text !== undefined && document.activeElement !== el) {
       el.innerText = override.text;
+      if (override.text.trim() === "" && el.hasAttribute("data-edit-key")) {
+        el.style.display = "none";
+      } else {
+        const snap = originalsMap.get(el);
+        el.style.display = snap?.display || "";
+      }
     }
     if (override.href !== undefined) {
       const anchor = el.tagName === "A" ? el : el.closest("a");

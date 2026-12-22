@@ -283,13 +283,22 @@ export function VisualEditorProvider({
         refreshOverrides();
       }
     };
+    const handleVisibilityOrFocus = () => {
+      if (document.visibilityState === "visible") {
+        refreshOverrides();
+      }
+    };
     window.addEventListener("storage", handleStorage);
+    window.addEventListener("focus", handleVisibilityOrFocus);
+    document.addEventListener("visibilitychange", handleVisibilityOrFocus);
 
     return () => {
       try {
         channel?.close();
       } catch {}
       window.removeEventListener("storage", handleStorage);
+      window.removeEventListener("focus", handleVisibilityOrFocus);
+      document.removeEventListener("visibilitychange", handleVisibilityOrFocus);
     };
   }, [isAdminOrApi, isEditMode, refreshOverrides]);
 

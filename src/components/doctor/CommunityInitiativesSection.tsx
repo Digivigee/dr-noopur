@@ -169,6 +169,43 @@ export default function CommunityInitiativesSection() {
       ? COMMUNITY_ACTIVITIES
       : COMMUNITY_ACTIVITIES.filter((item) => item.category === activeCategory);
 
+  const getLiveCardData = (item: CommunityActivityItem) => {
+    if (typeof document === "undefined") {
+      return {
+        image: item.image,
+        title: item.title,
+        badge: item.badge,
+        description: item.description,
+      };
+    }
+
+    const imgEl = document.querySelector<HTMLImageElement>(
+      `[data-edit-key="community-img-${CSS.escape(item.id)}"]`
+    );
+    const titleEl = document.querySelector<HTMLElement>(
+      `[data-edit-key="community-title-${CSS.escape(item.id)}"]`
+    );
+    const badgeEl = document.querySelector<HTMLElement>(
+      `[data-edit-key="community-badge-${CSS.escape(item.id)}"]`
+    );
+    const descEl = document.querySelector<HTMLElement>(
+      `[data-edit-key="community-desc-${CSS.escape(item.id)}"]`
+    );
+
+    return {
+      image: imgEl?.getAttribute("src") || imgEl?.currentSrc || item.image,
+      title: titleEl?.textContent?.trim() || item.title,
+      badge: badgeEl?.textContent?.trim() || item.badge,
+      description: descEl?.textContent?.trim() || item.description,
+    };
+  };
+
+  const activeLightboxItem =
+    activeLightboxIndex !== null ? filteredItems[activeLightboxIndex] ?? null : null;
+  const activeLightboxData = activeLightboxItem
+    ? getLiveCardData(activeLightboxItem)
+    : null;
+
   const openLightbox = (index: number) => {
     setActiveLightboxIndex(index);
   };
@@ -355,7 +392,7 @@ export default function CommunityInitiativesSection() {
       </div>
 
       {/* Lightbox Modal */}
-      {activeLightboxIndex !== null && (
+      {activeLightboxItem && activeLightboxData && (
         <div 
           role="dialog"
           aria-modal="true"
@@ -393,25 +430,25 @@ export default function CommunityInitiativesSection() {
 
           {/* Modal Content */}
           <div className="max-w-3xl w-full max-h-[85vh] flex flex-col items-center">
-            <div className="relative w-full aspect-[16/10] max-h-[65vh] rounded-2xl overflow-hidden border border-white/20 shadow-2xl bg-black">
-              <Image
-                src={filteredItems[activeLightboxIndex].image}
-                alt={filteredItems[activeLightboxIndex].title}
-                fill
-                className="object-contain"
-                sizes="800px"
+            <div className="relative w-full aspect-[16/10] max-h-[65vh] rounded-2xl overflow-hidden border border-white/20 shadow-2xl bg-black flex items-center justify-center">
+              <img
+                key={activeLightboxItem.id}
+                data-edit-key={`community-lightbox-img-${activeLightboxItem.id}`}
+                src={activeLightboxData.image}
+                alt={activeLightboxData.title}
+                className="w-full h-full object-contain"
               />
             </div>
             
             <div className="text-center mt-4 text-white max-w-xl">
               <span className="text-[11px] font-bold uppercase tracking-wider text-rose-300">
-                {filteredItems[activeLightboxIndex].badge} · {filteredItems[activeLightboxIndex].categoryLabel}
+                {activeLightboxData.badge} · {activeLightboxItem.categoryLabel}
               </span>
               <h3 className="font-serif text-lg font-bold text-white mt-1">
-                {filteredItems[activeLightboxIndex].title}
+                {activeLightboxData.title}
               </h3>
               <p className="text-xs text-slate-300 mt-1.5 leading-relaxed">
-                {filteredItems[activeLightboxIndex].description}
+                {activeLightboxData.description}
               </p>
             </div>
           </div>

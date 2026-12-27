@@ -39,6 +39,22 @@ const ARTICLES: EducationalArticle[] = [
     excerpt: "What to expect during a screening mammography, recommended ages for screening, and why early imaging matters.",
     href: "/screening-diagnosis",
   },
+  {
+    slot: 31,
+    title: "Understanding Breast Biopsies",
+    category: "Diagnostic Guidance",
+    readTime: "4 min read",
+    excerpt: "Detailed explanation of FNAC, core needle biopsy, and why tissue testing provides definitive peace of mind.",
+    href: "/screening-diagnosis#biopsy",
+  },
+  {
+    slot: 32,
+    title: "Lifestyle Tips for Breast Health",
+    category: "Wellness & Prevention",
+    readTime: "3 min read",
+    excerpt: "Practical evidence-based guidelines on nutrition, physical exercise, and maintaining hormonal balance.",
+    href: "/patient-education#lifestyle",
+  },
 ];
 
 export default function HomePatientEducationGuides() {
@@ -70,8 +86,8 @@ export default function HomePatientEducationGuides() {
           </Link>
         </div>
 
-        {/* 3 Articles Grid (Slots #03, #04, #05) */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* 5 Unique Articles Grid (Slots #03, #04, #05, #31, #32) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {ARTICLES.map((article) => (
             <article
               key={article.slot}

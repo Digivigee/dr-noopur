@@ -149,7 +149,7 @@ export default function DoctorNavbar() {
           <div className="flex items-center space-x-6">
             <span className="flex items-center gap-1.5 text-slate-700 font-medium">
               <MapPin className="w-3.5 h-3.5 text-[#D84C70]" />
-              Marengo CIMS Hospital, Sola, Ahmedabad
+              Marengo CIMS Hospital &amp; Satellite Hospital, Ahmedabad
             </span>
             <span className="flex items-center gap-1.5 text-slate-500">
               <Clock className="w-3.5 h-3.5 text-slate-400" />

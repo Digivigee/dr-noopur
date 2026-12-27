@@ -4,7 +4,6 @@ import DoctorNavbar from "@/components/doctor/DoctorNavbar";
 import DoctorHero from "@/components/doctor/DoctorHero";
 import TrustStrip from "@/components/doctor/TrustStrip";
 import DoctorAboutSpotlight from "@/components/doctor/DoctorAboutSpotlight";
-import HelpfulGuidesResourcesSection from "@/components/doctor/HelpfulGuidesResourcesSection";
 import BreastConditionsGrid from "@/components/doctor/BreastConditionsGrid";
 import BreastCancerTreatments from "@/components/doctor/BreastCancerTreatments";
 import WhyChooseDoctor from "@/components/doctor/WhyChooseDoctor";
@@ -202,9 +201,6 @@ export default async function Home() {
 
         {/* 04. About Dr. Noopur Patel */}
         <DoctorAboutSpotlight />
-
-        {/* 04b. Helpful Guides & Resources */}
-        <HelpfulGuidesResourcesSection />
 
         {/* 05. Breast Conditions We Treat (6 Condition Cards) */}
         <BreastConditionsGrid />

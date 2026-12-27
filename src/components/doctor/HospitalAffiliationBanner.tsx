@@ -87,7 +87,7 @@ export default function HospitalAffiliationBanner() {
                 </Link>
 
                 <div className="text-center pt-1 text-[12px] text-slate-500">
-                  <span>OPD Mon - Sat: 10:00 AM - 6:00 PM</span>
+                  <span>OPD Mon - Sat: 10 AM – 5 PM (Marengo CIMS) | 5 PM – 8 PM (Satellite)</span>
                 </div>
               </div>
 

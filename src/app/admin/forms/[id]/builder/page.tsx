@@ -438,8 +438,8 @@ export default function FormBuilderPage({
                         label: "Preferred Appointment Slot",
                         width: "half",
                         options: [
-                          { label: "Morning OPD (10:00 AM - 1:00 PM)", value: "morning" },
-                          { label: "Evening OPD (5:00 PM - 8:00 PM)", value: "evening" },
+                          { label: "Marengo CIMS Hospital (10:00 AM - 5:00 PM)", value: "morning" },
+                          { label: "Satellite Hospital (5:00 PM - 8:00 PM)", value: "evening" },
                           { label: "Urgent Slot (Next Available)", value: "urgent" },
                         ],
                       })

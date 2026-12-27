@@ -143,7 +143,7 @@ export default async function Home() {
       { "@type": "Place", name: "Science City Road" },
       { "@type": "Place", name: "SG Highway" },
     ],
-    openingHours: "Mo-Sa 10:00-18:00",
+    openingHours: "Mo-Sa 10:00-20:00",
   };
 
   const faqSchema = {

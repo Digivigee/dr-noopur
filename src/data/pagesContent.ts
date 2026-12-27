@@ -78,7 +78,7 @@ export const DEFAULT_CONTACT_PAGE_CONTENT: ContactPageContent = {
   email: SITE_CONFIG.contact.email,
   whatsapp: SITE_CONFIG.contact.whatsappDisplay,
   address: "Marengo CIMS Hospital, Off Science City Road, Sola, Ahmedabad, Gujarat 380060",
-  workingHours: "Monday - Saturday: 10:00 AM - 6:00 PM (Sunday: Closed)",
+  workingHours: "Mon - Sat: 10:00 AM - 5:00 PM (Marengo CIMS Hospital) | 5:00 PM - 8:00 PM (Satellite Hospital) | Sunday: Closed",
   createdAt: "2026-01-01T00:00:00Z",
   updatedAt: "2026-01-01T00:00:00Z",
 };

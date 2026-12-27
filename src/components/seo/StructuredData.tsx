@@ -82,7 +82,7 @@ export function GlobalStructuredData() {
           "Saturday",
         ],
         opens: "10:00",
-        closes: "18:00",
+        closes: "20:00",
       },
     ],
     sameAs: [

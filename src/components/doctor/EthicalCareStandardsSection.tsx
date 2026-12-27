@@ -117,7 +117,7 @@ export default function EthicalCareStandardsSection() {
               <div className="flex flex-wrap items-center gap-3 pt-1 text-xs text-slate-700">
                 <div className="flex items-center gap-1.5 font-semibold">
                   <Clock className="w-3.5 h-3.5 text-[#D84C70]" />
-                  <span>Mon – Sat: 10:00 AM – 2:00 PM &amp; 2:00 PM – 6:00 PM</span>
+                  <span>Mon – Sat: 10:00 AM – 5:00 PM (Marengo CIMS) &amp; 5:00 PM – 8:00 PM (Satellite)</span>
                 </div>
                 <span className="text-slate-300">|</span>
                 <div className="flex items-center gap-1.5 font-semibold">

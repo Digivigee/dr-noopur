@@ -14,7 +14,7 @@ export const SITE_CONFIG = {
     whatsappDisplay: "+91 75679 87787",
     email: "dr.noopurpatel@gmail.com",
     address: "Marengo CIMS Hospital, Off Science City Road, Sola, Ahmedabad, Gujarat 380060",
-    workingHours: "Mon - Sat: 10:00 AM - 6:00 PM",
+    workingHours: "Mon - Sat: 10:00 AM - 5:00 PM (Marengo CIMS) | 5:00 PM - 8:00 PM (Satellite)",
   },
   socials: {
     instagram: "https://instagram.com/drnoopurpatel",

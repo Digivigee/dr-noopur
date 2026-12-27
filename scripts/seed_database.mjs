@@ -201,7 +201,7 @@ const siteSettings = {
   address: "Off Science City Road, Sola, Ahmedabad, Gujarat 380060",
   phone: "+91 98765 43210",
   email: "dr.noopurpatel@gmail.com",
-  timings: "Monday - Saturday: 10:00 AM - 6:00 PM",
+  timings: "Mon - Sat: 10:00 AM - 5:00 PM (Marengo CIMS) | 5:00 PM - 8:00 PM (Satellite)",
   whatsapp: "+91 98765 43210",
   updatedAt: new Date().toISOString(),
 };

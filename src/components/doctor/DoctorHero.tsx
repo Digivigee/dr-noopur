@@ -242,16 +242,10 @@ export default function DoctorHero({
                         OPD:
                       </span>
                       <span
-                        data-edit-key="hero-hosp-1-morning"
+                        data-edit-key="hero-hosp-1-timing"
                         className="bg-[#FFF5F7] px-2 py-0.5 rounded-full border border-[#F5CAD5] font-semibold text-[#88213B]"
                       >
-                        10:00 AM – 2:00 PM
-                      </span>
-                      <span
-                        data-edit-key="hero-hosp-1-evening"
-                        className="bg-[#FFF5F7] px-2 py-0.5 rounded-full border border-[#F5CAD5] font-semibold text-[#88213B]"
-                      >
-                        2:00 PM – 6:00 PM
+                        10:00 AM – 5:00 PM
                       </span>
                       <span data-edit-key="hero-hosp-1-days" className="text-slate-500 font-medium">
                         (Mon – Sat)
@@ -259,12 +253,12 @@ export default function DoctorHero({
                     </div>
                   </div>
 
-                  {/* Hospital Container 2: Second Practice Location */}
+                  {/* Hospital Container 2: Satellite Hospital */}
                   <div className="p-3 rounded-2xl bg-white/90 border border-[#F5CAD5] shadow-2xs space-y-1.5">
                     <div className="flex items-start gap-2 text-[12px] text-slate-800 font-semibold leading-snug">
                       <MapPin className="w-4 h-4 text-[#D84C70] shrink-0 mt-0.5" />
-                      <span data-edit-key="hero-hosp-2-name">
-                        Second Clinic / Hospital, Ahmedabad, Gujarat
+                      <span data-edit-key="hero-hosp-2-clinic-name">
+                        Satellite Hospital, Dr. Noopur Patel | Breast Cancer Surgeon
                       </span>
                     </div>
                     <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-600 pl-6">
@@ -272,16 +266,10 @@ export default function DoctorHero({
                         OPD:
                       </span>
                       <span
-                        data-edit-key="hero-hosp-2-morning"
+                        data-edit-key="hero-hosp-2-timing"
                         className="bg-[#FFF5F7] px-2 py-0.5 rounded-full border border-[#F5CAD5] font-semibold text-[#88213B]"
                       >
-                        10:00 AM – 2:00 PM
-                      </span>
-                      <span
-                        data-edit-key="hero-hosp-2-evening"
-                        className="bg-[#FFF5F7] px-2 py-0.5 rounded-full border border-[#F5CAD5] font-semibold text-[#88213B]"
-                      >
-                        2:00 PM – 6:00 PM
+                        5:00 PM – 8:00 PM
                       </span>
                       <span data-edit-key="hero-hosp-2-days" className="text-slate-500 font-medium">
                         (Mon – Sat)

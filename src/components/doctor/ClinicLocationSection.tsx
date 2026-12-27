@@ -26,7 +26,7 @@ export default function ClinicLocationSection() {
           "Marengo CIMS Hospital, Off Science City Road, Sola, Ahmedabad, Gujarat 380060"
         )}&t=&z=15&ie=UTF8&iwloc=&output=embed`
       : `https://maps.google.com/maps?q=${encodeURIComponent(
-          "Dr. Noopur Patel Breast Cancer Surgeon Ahmedabad Gujarat"
+          "Satellite Hospital Dr. Noopur Patel Breast Cancer Surgeon Ahmedabad Gujarat"
         )}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
   return (
     <section className="w-full py-16 lg:py-24 bg-white border-b border-[#F5E6EA]" id="location">
@@ -57,10 +57,12 @@ export default function ClinicLocationSection() {
                   <div className="w-7 h-7 rounded-lg bg-[#FFF5F7] border border-[#F5CAD5] flex items-center justify-center text-[#D84C70]">
                     <MapPin className="w-4 h-4" />
                   </div>
-                  <span>Clinic / Hospital</span>
+                  <span>Clinics / Hospitals</span>
                 </div>
                 <p className="text-xs font-bold text-slate-900 mt-2">Marengo CIMS Hospital</p>
                 <p className="text-[11px] text-slate-500 mt-0.5">Off Science City Road, Sola, Ahmedabad</p>
+                <p className="text-xs font-bold text-slate-900 mt-1.5">Satellite Hospital</p>
+                <p className="text-[11px] text-slate-500 mt-0.5">Dr. Noopur Patel | Breast Cancer Surgeon</p>
               </div>
 
               {/* Card 2: OPD Timings */}
@@ -72,8 +74,8 @@ export default function ClinicLocationSection() {
                   <span>OPD Timings</span>
                 </div>
                 <div className="mt-2 space-y-0.5 text-xs text-slate-900">
-                  <p className="font-bold">Morning: 10:00 AM – 2:00 PM</p>
-                  <p className="font-bold">Evening: 2:00 PM – 6:00 PM</p>
+                  <p className="font-bold">Marengo CIMS: 10:00 AM – 5:00 PM</p>
+                  <p className="font-bold">Satellite: 5:00 PM – 8:00 PM</p>
                 </div>
                 <p className="text-[11px] text-emerald-700 font-semibold mt-1">Mon - Sat &middot; Prior appointment advised</p>
               </div>
@@ -147,11 +149,11 @@ export default function ClinicLocationSection() {
                   <MapPin className="w-4 h-4" />
                 </div>
                 <div>
-                  <div data-edit-key="home-loc-2-title" className="text-xs font-bold text-slate-900">
-                    2. Dr. Noopur Patel Breast Clinic (Location 2)
+                  <div data-edit-key="home-loc-2-clinic-title" className="text-xs font-bold text-slate-900">
+                    2. Satellite Hospital
                   </div>
-                  <div data-edit-key="home-loc-2-addr" className="text-[11px] text-slate-500">
-                    Dr. Noopur Patel | Breast Cancer Surgeon, Ahmedabad, Gujarat
+                  <div data-edit-key="home-loc-2-clinic-addr" className="text-[11px] text-slate-500">
+                    Satellite Hospital, Dr. Noopur Patel | Breast Cancer Surgeon &middot; 5:00 PM – 8:00 PM
                   </div>
                 </div>
               </div>

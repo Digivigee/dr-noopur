@@ -27,7 +27,7 @@ const LOCATIONS = {
     id: "cims",
     tabLabel: "1. Marengo CIMS",
     title: "Marengo CIMS Hospital",
-    subtitle: "Ahmedabad, Gujarat",
+    subtitle: "OPD: 10:00 AM – 5:00 PM (Mon – Sat)",
     address: "Marengo CIMS Hospital, Off Science City Road, Sola, Ahmedabad – 380060",
     embedUrl: `https://maps.google.com/maps?q=${encodeURIComponent(
       "Marengo CIMS Hospital, Off Science City Road, Sola, Ahmedabad, Gujarat 380060"
@@ -39,12 +39,12 @@ const LOCATIONS = {
   },
   clinic2: {
     id: "clinic2",
-    tabLabel: "2. Second Clinic",
-    title: "Dr. Noopur Patel Breast Clinic",
-    subtitle: "Ahmedabad, Gujarat",
-    address: "Dr. Noopur Patel | Breast Cancer Surgeon, Ahmedabad, Gujarat",
+    tabLabel: "2. Satellite Hospital",
+    title: "Satellite Hospital",
+    subtitle: "OPD: 5:00 PM – 8:00 PM (Mon – Sat)",
+    address: "Satellite Hospital, Dr. Noopur Patel | Breast Cancer Surgeon",
     embedUrl: `https://maps.google.com/maps?q=${encodeURIComponent(
-      "Dr. Noopur Patel Breast Cancer Surgeon Ahmedabad Gujarat"
+      "Satellite Hospital Dr. Noopur Patel Breast Cancer Surgeon Ahmedabad Gujarat"
     )}&t=&z=14&ie=UTF8&iwloc=&output=embed`,
     directionsUrl: "https://share.google/DlbaDfXoVaXGCrLKL",
     coords: { lat: 23.0225, lng: 72.5714 },

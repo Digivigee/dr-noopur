@@ -356,7 +356,7 @@ export const SEO_KEYWORD_MAP: Record<string, SeoPageData> = {
         heading: "Clinic Accessibility & OPD Timings at Marengo CIMS Hospital",
         content: "Centrally located at Marengo CIMS Hospital, Sola, Ahmedabad, easily accessible from SG Highway, Science City, Thaltej, Bodakdev, and Satellite.",
         bulletPoints: [
-          "OPD Timings: Morning 10:00 AM – 2:00 PM | Evening 2:00 PM – 6:00 PM (Monday to Saturday)",
+          "OPD Timings: Marengo CIMS Hospital: 10:00 AM – 5:00 PM | Satellite Hospital: 5:00 PM – 8:00 PM (Monday to Saturday)",
           "Direct Google Maps navigation for seamless hospital arrival",
           "100% Cashless Mediclaim & Corporate TPA facilitation desk",
           "Same-day Triple Assessment (Clinical exam, Ultrasound, Core Biopsy)",
@@ -366,7 +366,7 @@ export const SEO_KEYWORD_MAP: Record<string, SeoPageData> = {
     faqs: [
       {
         question: "What are Dr. Noopur Patel's OPD consultation timings?",
-        answer: "Dr. Noopur Patel is available for outpatient consultations at Marengo CIMS Hospital from Monday to Saturday during two daily shifts: Morning: 10:00 AM – 2:00 PM and Evening: 2:00 PM – 6:00 PM.",
+        answer: "Dr. Noopur Patel is available for outpatient consultations from Monday to Saturday at Marengo CIMS Hospital from 10:00 AM – 5:00 PM and at Satellite Hospital from 5:00 PM – 8:00 PM.",
       },
       {
         question: "How quickly can I get an appointment with Dr. Noopur Patel?",
@@ -1220,7 +1220,7 @@ export const SEO_KEYWORD_MAP: Record<string, SeoPageData> = {
     faqs: [
       {
         question: "What are Dr. Noopur Patel's OPD hours on SG Highway?",
-        answer: "OPD consultations run Monday through Saturday from 10:00 AM to 6:00 PM. Prior appointments are recommended to avoid wait times.",
+        answer: "OPD consultations run Monday through Saturday at Marengo CIMS Hospital from 10:00 AM to 5:00 PM and at Satellite Hospital from 5:00 PM to 8:00 PM. Prior appointments are recommended to avoid wait times.",
       },
     ],
     relatedSlugs: [

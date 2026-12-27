@@ -344,7 +344,7 @@ export default function PortfolioClientView({ initialItems }: PortfolioClientVie
             <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs text-slate-500 pt-2">
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                <span>OPD: Mon - Sat (10 AM - 6 PM)</span>
+                <span>OPD: Mon - Sat (10 AM - 5 PM Marengo CIMS | 5 PM - 8 PM Satellite)</span>
               </span>
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />

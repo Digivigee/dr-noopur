@@ -276,7 +276,7 @@ export default async function SeoProcedurePage({ params }: PageProps) {
 
                   <div className="mt-2 pt-4 border-t border-[#F7E5EA] bg-[#FAF3F5] -mx-6 -mb-6 p-4 text-center">
                     <p className="text-[11px] text-slate-600">
-                      OPD Timings: <span className="font-semibold text-slate-900">Mon - Sat: 10:00 AM - 6:00 PM</span>
+                      OPD Timings: <span className="font-semibold text-slate-900">Mon - Sat: 10:00 AM - 5:00 PM (Marengo CIMS) | 5:00 PM - 8:00 PM (Satellite)</span>
                     </p>
                   </div>
                 </div>

@@ -122,14 +122,15 @@ export default function DoctorFooter() {
               <li className="flex items-start gap-2.5 text-slate-600">
                 <MapPin className="w-4 h-4 text-[#D84C70] flex-shrink-0 mt-0.5" />
                 <span>
-                  Marengo CIMS Hospital, Off Science City Road, Sola, Ahmedabad, Gujarat 380060
+                  Marengo CIMS Hospital, Off Science City Road, Sola, Ahmedabad<br />
+                  Satellite Hospital, Dr. Noopur Patel | Breast Cancer Surgeon
                 </span>
               </li>
               <li className="flex items-start gap-2.5 text-slate-600">
                 <Clock className="w-4 h-4 text-[#D84C70] flex-shrink-0 mt-0.5" />
                 <span>
-                  Morning: 10:00 AM – 2:00 PM<br />
-                  Evening: 2:00 PM – 6:00 PM (Mon – Sat)
+                  Marengo CIMS: 10:00 AM – 5:00 PM<br />
+                  Satellite Hospital: 5:00 PM – 8:00 PM (Mon – Sat)
                 </span>
               </li>
             </ul>

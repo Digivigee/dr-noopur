@@ -181,7 +181,7 @@ export default async function LocationPage({ params }: LocationPageProps) {
                     <Clock className="w-5 h-5 text-[#9B2846] shrink-0 mt-0.5" />
                     <div>
                       <h4 className="text-xs font-bold text-slate-900">OPD Timings</h4>
-                      <p className="text-[11px] text-slate-600">Mon - Sat: 10:00 AM - 6:00 PM</p>
+                      <p className="text-[11px] text-slate-600">Marengo CIMS: 10 AM – 5 PM | Satellite: 5 PM – 8 PM (Mon - Sat)</p>
                     </div>
                   </div>
                 </div>
@@ -310,7 +310,7 @@ export default async function LocationPage({ params }: LocationPageProps) {
                   <Calendar className="w-6 h-6 text-[#9B2846] mb-3" />
                   <h3 className="text-base font-bold text-slate-900">Consultation Timings</h3>
                   <p className="text-xs text-slate-600 mt-2">
-                    Monday to Saturday: 10:00 AM – 6:00 PM
+                    Mon – Sat: 10:00 AM – 5:00 PM (Marengo CIMS) | 5:00 PM – 8:00 PM (Satellite)
                   </p>
                   <p className="text-[11px] text-emerald-700 font-semibold mt-1">
                     ✓ Same-day urgent slots prioritized for acute symptoms & abnormal reports

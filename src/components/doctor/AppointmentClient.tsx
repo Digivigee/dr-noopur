@@ -40,7 +40,7 @@ export default function AppointmentClient({
     phone: "",
     email: "",
     date: "",
-    time: "10:00 AM - 02:00 PM (Morning)",
+    time: "10:00 AM - 05:00 PM (Marengo CIMS Hospital)",
     consultationType: "In-Hospital / Clinic Consultation (Marengo CIMS Hospital)",
     message: "",
   });
@@ -210,7 +210,7 @@ export default function AppointmentClient({
                           phone: "",
                           email: "",
                           date: "",
-                          time: "10:00 AM - 02:00 PM (Morning)",
+                          time: "10:00 AM - 05:00 PM (Marengo CIMS Hospital)",
                           consultationType: "In-Hospital / Clinic Consultation (Marengo CIMS Hospital)",
                           message: "",
                         });
@@ -347,8 +347,8 @@ export default function AppointmentClient({
                     </label>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {[
-                        "10:00 AM - 02:00 PM (Morning)",
-                        "02:00 PM - 06:00 PM (Evening)",
+                        "10:00 AM - 05:00 PM (Marengo CIMS Hospital)",
+                        "05:00 PM - 08:00 PM (Satellite Hospital)",
                       ].map((slot) => (
                         <button
                           key={slot}
@@ -497,16 +497,16 @@ export default function AppointmentClient({
                       </div>
                       <div>
                         <span
-                          data-edit-key="appt-loc-2-title"
+                          data-edit-key="appt-loc-2-clinic-title"
                           className="text-[14px] font-bold text-slate-800 block group-hover:text-[#88213B] transition-colors"
                         >
-                          Visit Clinic 2 (Dr. Noopur Patel Breast Clinic)
+                          Visit Clinic 2 (Satellite Hospital)
                         </span>
                         <span
-                          data-edit-key="appt-loc-2-sub"
+                          data-edit-key="appt-loc-2-clinic-sub"
                           className="text-[12px] text-slate-500"
                         >
-                          Ahmedabad, Gujarat &middot; Open Live Map
+                          Dr. Noopur Patel | Breast Cancer Surgeon &middot; Open Live Map
                         </span>
                       </div>
                     </div>
@@ -523,18 +523,18 @@ export default function AppointmentClient({
                 <div className="flex items-center gap-2 text-[#D84C70]">
                   <Clock className="w-5 h-5" />
                   <h3 className="font-serif text-[18px] font-bold text-[#1A202C]">
-                    Marengo CIMS Hospital OPD Timings
+                    OPD Consultation Timings
                   </h3>
                 </div>
 
                 <div className="text-[13px] text-slate-700 space-y-2">
                   <div className="flex items-center justify-between bg-white px-3.5 py-2 rounded-xl border border-[#F5D6DE]">
-                    <span className="font-semibold text-slate-800">Morning OPD:</span>
-                    <span className="font-bold text-[#88213B]">10:00 AM – 02:00 PM</span>
+                    <span className="font-semibold text-slate-800">Marengo CIMS:</span>
+                    <span className="font-bold text-[#88213B]">10:00 AM – 5:00 PM</span>
                   </div>
                   <div className="flex items-center justify-between bg-white px-3.5 py-2 rounded-xl border border-[#F5D6DE]">
-                    <span className="font-semibold text-slate-800">Evening OPD:</span>
-                    <span className="font-bold text-[#88213B]">02:00 PM – 06:00 PM</span>
+                    <span className="font-semibold text-slate-800">Satellite Hospital:</span>
+                    <span className="font-bold text-[#88213B]">5:00 PM – 8:00 PM</span>
                   </div>
                   <p className="text-[11.5px] text-slate-500 pt-1 text-center font-medium">
                     Monday to Saturday &middot; Prior appointment recommended

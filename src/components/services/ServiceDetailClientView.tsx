@@ -362,7 +362,7 @@ export default function ServiceDetailClientView({
           <div className="mt-8 flex flex-wrap items-center justify-center gap-6 text-xs text-slate-500 font-medium">
             <span className="flex items-center gap-1.5">
               <Clock className="w-3.5 h-3.5 text-[#D84C70]" />
-              Mon - Sat (10:00 AM - 6:00 PM)
+              Mon - Sat: 10 AM - 5 PM (Marengo CIMS) | 5 PM - 8 PM (Satellite)
             </span>
             <span className="flex items-center gap-1.5">
               <Building2 className="w-3.5 h-3.5 text-[#D84C70]" />

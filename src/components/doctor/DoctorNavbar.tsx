@@ -153,7 +153,7 @@ export default function DoctorNavbar() {
             </span>
             <span className="flex items-center gap-1.5 text-slate-500">
               <Clock className="w-3.5 h-3.5 text-slate-400" />
-              Mon - Sat: 10:00 AM - 6:00 PM
+              Mon - Sat: 10 AM - 5 PM (Marengo CIMS) | 5 PM - 8 PM (Satellite)
             </span>
           </div>
 
@@ -503,8 +503,9 @@ export default function DoctorNavbar() {
               </a>
 
               <div className="text-xs text-slate-500 text-center space-y-0.5 pt-2">
-                <p className="font-semibold text-slate-700">Marengo CIMS Hospital, Ahmedabad</p>
-                <p>OPD Hours: Mon - Sat: 10:00 AM - 6:00 PM</p>
+                <p className="font-semibold text-slate-700">Marengo CIMS Hospital &amp; Satellite Hospital</p>
+                <p>Marengo CIMS: 10:00 AM – 5:00 PM (Mon - Sat)</p>
+                <p>Satellite Hospital: 5:00 PM – 8:00 PM (Mon - Sat)</p>
                 <p>{SITE_CONFIG.contact.phone}</p>
               </div>
             </div>

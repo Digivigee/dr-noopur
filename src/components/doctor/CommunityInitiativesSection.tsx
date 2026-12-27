@@ -7,10 +7,6 @@ import {
   Users, 
   Calendar, 
   Sparkles, 
-  ZoomIn, 
-  X, 
-  ChevronLeft, 
-  ChevronRight, 
   ShieldCheck,
   Stethoscope,
   GraduationCap
@@ -162,71 +158,11 @@ export const COMMUNITY_ACTIVITIES: CommunityActivityItem[] = [
 
 export default function CommunityInitiativesSection() {
   const [activeCategory, setActiveCategory] = useState<CommunityCategory>("all");
-  const [activeLightboxIndex, setActiveLightboxIndex] = useState<number | null>(null);
 
   const filteredItems =
     activeCategory === "all"
       ? COMMUNITY_ACTIVITIES
       : COMMUNITY_ACTIVITIES.filter((item) => item.category === activeCategory);
-
-  const getLiveCardData = (item: CommunityActivityItem) => {
-    if (typeof document === "undefined") {
-      return {
-        image: item.image,
-        title: item.title,
-        badge: item.badge,
-        description: item.description,
-      };
-    }
-
-    const imgEl = document.querySelector<HTMLImageElement>(
-      `[data-edit-key="community-img-${CSS.escape(item.id)}"]`
-    );
-    const titleEl = document.querySelector<HTMLElement>(
-      `[data-edit-key="community-title-${CSS.escape(item.id)}"]`
-    );
-    const badgeEl = document.querySelector<HTMLElement>(
-      `[data-edit-key="community-badge-${CSS.escape(item.id)}"]`
-    );
-    const descEl = document.querySelector<HTMLElement>(
-      `[data-edit-key="community-desc-${CSS.escape(item.id)}"]`
-    );
-
-    return {
-      image: imgEl?.getAttribute("src") || imgEl?.currentSrc || item.image,
-      title: titleEl?.textContent?.trim() || item.title,
-      badge: badgeEl?.textContent?.trim() || item.badge,
-      description: descEl?.textContent?.trim() || item.description,
-    };
-  };
-
-  const activeLightboxItem =
-    activeLightboxIndex !== null ? filteredItems[activeLightboxIndex] ?? null : null;
-  const activeLightboxData = activeLightboxItem
-    ? getLiveCardData(activeLightboxItem)
-    : null;
-
-  const openLightbox = (index: number) => {
-    setActiveLightboxIndex(index);
-  };
-
-  const closeLightbox = () => {
-    setActiveLightboxIndex(null);
-  };
-
-  const nextImage = () => {
-    if (activeLightboxIndex !== null) {
-      setActiveLightboxIndex((activeLightboxIndex + 1) % filteredItems.length);
-    }
-  };
-
-  const prevImage = () => {
-    if (activeLightboxIndex !== null) {
-      setActiveLightboxIndex(
-        (activeLightboxIndex - 1 + filteredItems.length) % filteredItems.length
-      );
-    }
-  };
 
   return (
     <section 
@@ -320,11 +256,10 @@ export default function CommunityInitiativesSection() {
 
         {/* Bento Grid / Gallery with Real Activity Photographs */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          {filteredItems.map((item, index) => (
+          {filteredItems.map((item) => (
             <div
               key={item.id}
-              onClick={() => openLightbox(index)}
-              className="group relative bg-white rounded-2xl border border-[#F0D5DC] overflow-hidden shadow-2xs hover:shadow-lg hover:border-[#D84C70] transition-all duration-300 cursor-pointer flex flex-col justify-between"
+              className="group relative bg-white rounded-2xl border border-[#F0D5DC] overflow-hidden shadow-2xs hover:shadow-lg hover:border-[#D84C70] transition-all duration-300 flex flex-col justify-between"
             >
               {/* Image Frame */}
               <div className="relative aspect-[4/3] w-full bg-[#FFF8F9] overflow-hidden">
@@ -339,11 +274,6 @@ export default function CommunityInitiativesSection() {
                 
                 {/* Gradient Overlay (pointer-events-none so image stays 100% clickable in Visual Editor) */}
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent opacity-90 group-hover:opacity-100 transition-opacity pointer-events-none" />
-                
-                {/* Zoom Icon */}
-                <div className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center text-slate-800 opacity-0 group-hover:opacity-100 transition-opacity shadow-sm pointer-events-none">
-                  <ZoomIn className="w-4 h-4 text-[#88213B]" />
-                </div>
 
                 {/* Badge Tag */}
                 <span
@@ -357,7 +287,8 @@ export default function CommunityInitiativesSection() {
                 <div className="absolute bottom-2.5 left-3 right-3 text-white">
                   <h3
                     data-edit-key={`community-title-${item.id}`}
-                    className="font-serif text-xs sm:text-[13.5px] font-bold line-clamp-2 drop-shadow leading-snug"
+                    style={{ color: "#FFFFFF" }}
+                    className="font-serif text-xs sm:text-[13.5px] font-bold !text-white line-clamp-2 drop-shadow leading-snug"
                   >
                     {item.title}
                   </h3>
@@ -372,9 +303,8 @@ export default function CommunityInitiativesSection() {
                 >
                   {item.description}
                 </p>
-                <div className="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-[#88213B]">
+                <div className="mt-2.5 pt-2 border-t border-slate-100 flex items-center text-[11px] font-semibold text-[#88213B]">
                   <span>{item.categoryLabel}</span>
-                  <span className="text-slate-400 group-hover:text-[#D84C70] transition-colors">View Photo →</span>
                 </div>
               </div>
             </div>
@@ -390,70 +320,6 @@ export default function CommunityInitiativesSection() {
         </div>
 
       </div>
-
-      {/* Lightbox Modal */}
-      {activeLightboxItem && activeLightboxData && (
-        <div 
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
-        >
-          {/* Close Button */}
-          <button
-            type="button"
-            onClick={closeLightbox}
-            className="absolute top-5 right-5 text-white/80 hover:text-white p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors cursor-pointer"
-            aria-label="Close lightbox"
-          >
-            <X className="w-6 h-6" />
-          </button>
-
-          {/* Previous Button */}
-          <button
-            type="button"
-            onClick={prevImage}
-            className="absolute left-4 sm:left-8 text-white/80 hover:text-white p-2.5 rounded-full bg-white/10 hover:bg-white/20 transition-colors cursor-pointer"
-            aria-label="Previous image"
-          >
-            <ChevronLeft className="w-6 h-6" />
-          </button>
-
-          {/* Next Button */}
-          <button
-            type="button"
-            onClick={nextImage}
-            className="absolute right-4 sm:right-8 text-white/80 hover:text-white p-2.5 rounded-full bg-white/10 hover:bg-white/20 transition-colors cursor-pointer"
-            aria-label="Next image"
-          >
-            <ChevronRight className="w-6 h-6" />
-          </button>
-
-          {/* Modal Content */}
-          <div className="max-w-3xl w-full max-h-[85vh] flex flex-col items-center">
-            <div className="relative w-full aspect-[16/10] max-h-[65vh] rounded-2xl overflow-hidden border border-white/20 shadow-2xl bg-black flex items-center justify-center">
-              <img
-                key={activeLightboxItem.id}
-                data-edit-key={`community-lightbox-img-${activeLightboxItem.id}`}
-                src={activeLightboxData.image}
-                alt={activeLightboxData.title}
-                className="w-full h-full object-contain"
-              />
-            </div>
-            
-            <div className="text-center mt-4 text-white max-w-xl">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-rose-300">
-                {activeLightboxData.badge} · {activeLightboxItem.categoryLabel}
-              </span>
-              <h3 className="font-serif text-lg font-bold text-white mt-1">
-                {activeLightboxData.title}
-              </h3>
-              <p className="text-xs text-slate-300 mt-1.5 leading-relaxed">
-                {activeLightboxData.description}
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 }

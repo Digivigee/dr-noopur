@@ -264,40 +264,24 @@ export default function ProfessionalJourneyPage() {
                   key={item.slot}
                   className="bg-[#FAF7F8] hover:bg-white rounded-3xl border border-[#F0D5DC] hover:border-[#D84C70]/60 p-6 sm:p-8 transition-all duration-300 shadow-2xs hover:shadow-md"
                 >
-                  <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-                    
-                    {/* Visual Slot */}
-                    <div className="md:col-span-4">
-                      <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-[#FFF5F7] border border-[#F0D5DC]">
-                        <SlotImage
-                          slot={item.slot}
-                          fill
-                          className="object-cover object-center"
-                          sizes="(max-width: 768px) 100vw, 350px"
-                        />
-                      </div>
+                  <div className="space-y-2.5">
+                    <div className="flex items-center gap-2">
+                      <span className="px-3 py-1 rounded-full bg-[#FFF5F7] text-[#88213B] font-serif font-black text-xs border border-[#F5CAD5]">
+                        {item.year}
+                      </span>
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#D84C70]">
+                        Academic Milestone
+                      </span>
                     </div>
-
-                    <div className="md:col-span-8 space-y-2.5">
-                      <div className="flex items-center gap-2">
-                        <span className="px-3 py-1 rounded-full bg-[#FFF5F7] text-[#88213B] font-serif font-black text-xs border border-[#F5CAD5]">
-                          {item.year}
-                        </span>
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#D84C70]">
-                          Academic Milestone
-                        </span>
-                      </div>
-                      <h3 className="font-serif text-xl font-bold text-slate-900">
-                        {item.title}
-                      </h3>
-                      <p className="text-xs font-semibold text-[#D84C70]">
-                        {item.institution}
-                      </p>
-                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed pt-1">
-                        {item.desc}
-                      </p>
-                    </div>
-
+                    <h3 className="font-serif text-xl font-bold text-slate-900">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs font-semibold text-[#D84C70]">
+                      {item.institution}
+                    </p>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed pt-1">
+                      {item.desc}
+                    </p>
                   </div>
                 </div>
               ))}

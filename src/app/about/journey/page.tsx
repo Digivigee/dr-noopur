@@ -75,7 +75,7 @@ const MENTORS = [
     slot: 18,
     name: "Oncoplastic Breast Surgery Masterclass",
     role: "Fellowship Director & Master Surgeon",
-    desc: "Intensive training in cosmetic preservation, pedicled local flaps, and post-mastectomy symmetry.",
+    desc: "Intensive training in breast Oncology, cosmetic preservation, pedicled local flaps, and post-mastectomy symmetry under guidance of renowned Breast Oncoplastic Surgeon, Dr. Rajinder Kaur Saggu (Senior Director Breast Oncosurgery at Max Institute of Cancer Care, Delhi NCR).",
   },
   {
     slot: 19,
@@ -328,9 +328,20 @@ export default function ProfessionalJourneyPage() {
                       <p className="text-xs font-semibold text-[#D84C70] mt-0.5">
                         {m.role}
                       </p>
-                      <p className="text-xs text-slate-600 leading-relaxed mt-2">
-                        {m.desc}
-                      </p>
+                      {m.slot === 18 ? (
+                        <div className="mt-2">
+                          <p
+                            data-edit-key="mentor-desc-18"
+                            className="text-xs text-slate-600 leading-relaxed"
+                          >
+                            {m.desc}
+                          </p>
+                        </div>
+                      ) : (
+                        <p className="text-xs text-slate-600 leading-relaxed mt-2">
+                          {m.desc}
+                        </p>
+                      )}
                     </div>
                   </div>
                 </div>

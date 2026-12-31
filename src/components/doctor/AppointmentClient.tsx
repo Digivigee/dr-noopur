@@ -30,20 +30,70 @@ interface AppointmentClientProps {
   initialContent?: ContactPageContent;
 }
 
+const CONSULTATION_OPTIONS = [
+  {
+    id: "cims",
+    label: "Marengo CIMS Hospital, Off Science City Road, Sola, Ahmedabad",
+    shortLabel: "Marengo CIMS Hospital",
+    subtitle: "Off Science City Road, Sola, Ahmedabad",
+    opdTime: "10:00 AM – 5:00 PM",
+    opdDays: "Mon – Sat",
+    slotValue: "10:00 AM – 5:00 PM (Mon – Sat) — Marengo CIMS Hospital",
+    isClinic: true,
+  },
+  {
+    id: "satellite",
+    label: "Satellite Hospital, Dr. Noopur Patel | Breast Cancer Surgeon",
+    shortLabel: "Satellite Hospital",
+    subtitle: "Dr. Noopur Patel | Breast Cancer Surgeon",
+    opdTime: "5:00 PM – 8:00 PM",
+    opdDays: "Mon – Sat",
+    slotValue: "5:00 PM – 8:00 PM (Mon – Sat) — Satellite Hospital",
+    isClinic: true,
+  },
+  {
+    id: "online",
+    label: "Online Consultation (Video Call)",
+    shortLabel: "Online Consultation",
+    subtitle: "Video Call Consultation",
+    opdTime: "10:00 AM – 8:00 PM",
+    opdDays: "Mon – Sat",
+    slotValue: "10:00 AM – 5:00 PM (Mon – Sat)",
+    isClinic: false,
+  },
+] as const;
+
+type ConsultationOptionId = (typeof CONSULTATION_OPTIONS)[number]["id"];
+
 export default function AppointmentClient({
   initialContent,
 }: AppointmentClientProps) {
   const content = initialContent || DEFAULT_CONTACT_PAGE_CONTENT;
+
+  const [selectedOptionId, setSelectedOptionId] = useState<ConsultationOptionId>("cims");
+  const selectedOption =
+    CONSULTATION_OPTIONS.find((opt) => opt.id === selectedOptionId) || CONSULTATION_OPTIONS[0];
 
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
     email: "",
     date: "",
-    time: "10:00 AM - 05:00 PM (Marengo CIMS Hospital)",
-    consultationType: "In-Hospital / Clinic Consultation (Marengo CIMS Hospital)",
+    time: CONSULTATION_OPTIONS[0].slotValue as string,
+    consultationType: CONSULTATION_OPTIONS[0].label as string,
     message: "",
   });
+
+  const handleSelectConsultation = (optionId: ConsultationOptionId) => {
+    const option = CONSULTATION_OPTIONS.find((opt) => opt.id === optionId);
+    if (!option) return;
+    setSelectedOptionId(option.id);
+    setFormData((prev) => ({
+      ...prev,
+      consultationType: option.label,
+      time: option.slotValue,
+    }));
+  };
 
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -198,20 +248,21 @@ export default function AppointmentClient({
                     Appointment Request Received
                   </h3>
                   <p className="text-[14px] text-slate-600 max-w-md mx-auto leading-relaxed">
-                    Thank you, <strong className="text-slate-800">{formData.name}</strong>. Our clinical coordinator at Marengo CIMS Hospital will call you shortly at <strong className="text-slate-800">{formData.phone}</strong> to confirm your consultation slot.
+                    Thank you, <strong className="text-slate-800">{formData.name}</strong>. Our clinical coordinator for <strong className="text-slate-800">{selectedOption.shortLabel}</strong> will call you shortly at <strong className="text-slate-800">{formData.phone}</strong> to confirm your consultation slot (<strong className="text-slate-800">{formData.time}</strong>).
                   </p>
                   <div className="pt-3">
                     <button
                       type="button"
                       onClick={() => {
                         setSubmitted(false);
+                        setSelectedOptionId("cims");
                         setFormData({
                           name: "",
                           phone: "",
                           email: "",
                           date: "",
-                          time: "10:00 AM - 05:00 PM (Marengo CIMS Hospital)",
-                          consultationType: "In-Hospital / Clinic Consultation (Marengo CIMS Hospital)",
+                          time: CONSULTATION_OPTIONS[0].slotValue,
+                          consultationType: CONSULTATION_OPTIONS[0].label,
                           message: "",
                         });
                       }}
@@ -230,32 +281,55 @@ export default function AppointmentClient({
                     </div>
                   )}
 
-                  {/* Consultation Type Selector - Strictly 2 Clean Options */}
+                  {/* Consultation Type Selector - 3 Selectable Cards (No Dropdown) */}
                   <div>
                     <label className="block text-[13px] font-semibold text-slate-700 mb-2">
                       Consultation Type <span className="text-[#D84C70]">*</span>
                     </label>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      {[
-                        "In-Hospital / Clinic Consultation (Marengo CIMS Hospital)",
-                        "Online Consultation (Video Call)",
-                      ].map((type) => (
-                        <button
-                          key={type}
-                          type="button"
-                          onClick={() => setFormData({ ...formData, consultationType: type })}
-                          className={`p-3.5 rounded-xl border text-[13px] font-semibold text-left transition-all cursor-pointer ${
-                            formData.consultationType === type
-                              ? "bg-white border-[#D84C70] text-[#D84C70] shadow-sm ring-2 ring-[#D84C70]/30"
-                              : "bg-white/70 border-[#F5D6DE] text-slate-700 hover:bg-white hover:border-[#D84C70]/50"
-                          }`}
-                        >
-                          <div className="flex items-center gap-2">
-                            <span className={`w-2.5 h-2.5 rounded-full ${formData.consultationType === type ? "bg-[#D84C70]" : "bg-slate-300"}`} />
-                            <span>{type}</span>
-                          </div>
-                        </button>
-                      ))}
+                    <div className="grid grid-cols-1 gap-3">
+                      {CONSULTATION_OPTIONS.map((option) => {
+                        const isSelected = selectedOptionId === option.id;
+                        return (
+                          <button
+                            key={option.id}
+                            type="button"
+                            onClick={() => handleSelectConsultation(option.id)}
+                            aria-pressed={isSelected}
+                            className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
+                              isSelected
+                                ? "bg-white border-[#D84C70] text-[#D84C70] shadow-sm ring-2 ring-[#D84C70]/30"
+                                : "bg-white/70 border-[#F5D6DE] text-slate-700 hover:bg-white hover:border-[#D84C70]/50"
+                            }`}
+                          >
+                            <div className="flex items-start justify-between gap-3">
+                              <div className="flex items-start gap-2.5">
+                                <span
+                                  className={`w-2.5 h-2.5 rounded-full mt-1.5 shrink-0 ${
+                                    isSelected ? "bg-[#D84C70]" : "bg-slate-300"
+                                  }`}
+                                />
+                                <div>
+                                  <span className="text-[13px] font-semibold block leading-snug">
+                                    {option.shortLabel}
+                                  </span>
+                                  <span className="text-[11.5px] text-slate-500 font-normal block mt-0.5 leading-snug">
+                                    {option.subtitle}
+                                  </span>
+                                </div>
+                              </div>
+                              <span
+                                className={`text-[11px] font-bold px-2.5 py-1 rounded-full shrink-0 border ${
+                                  isSelected
+                                    ? "bg-[#FFF5F7] text-[#88213B] border-[#F5CAD5]"
+                                    : "bg-slate-50 text-slate-600 border-slate-200"
+                                }`}
+                              >
+                                {option.isClinic ? option.opdTime : "Video Call"}
+                              </span>
+                            </div>
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
 
@@ -340,33 +414,53 @@ export default function AppointmentClient({
                     </div>
                   </div>
 
-                  {/* Preferred Time Slot */}
+                  {/* Preferred Time Slot (Auto-Synced with Selected Clinic) */}
                   <div>
                     <label className="block text-[13px] font-semibold text-slate-700 mb-2">
-                      Preferred Time Slot <span className="text-[#D84C70]">*</span>
+                      {selectedOption.isClinic ? "Clinic OPD Time & Location" : "Preferred Time Slot"}{" "}
+                      <span className="text-[#D84C70]">*</span>
                     </label>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      {[
-                        "10:00 AM - 05:00 PM (Marengo CIMS Hospital)",
-                        "05:00 PM - 08:00 PM (Satellite Hospital)",
-                      ].map((slot) => (
-                        <button
-                          key={slot}
-                          type="button"
-                          onClick={() => setFormData({ ...formData, time: slot })}
-                          className={`p-3 rounded-xl border text-[13px] font-medium text-left transition-all cursor-pointer ${
-                            formData.time === slot
-                              ? "bg-white border-[#D84C70] text-[#D84C70] shadow-xs ring-1 ring-[#D84C70]"
-                              : "bg-white/60 border-[#F5D6DE] text-slate-600 hover:bg-white"
-                          }`}
-                        >
-                          <div className="flex items-center gap-2">
-                            <Clock className="w-3.5 h-3.5" />
-                            <span>{slot}</span>
-                          </div>
-                        </button>
-                      ))}
-                    </div>
+                    {selectedOption.isClinic ? (
+                      <div className="p-4 rounded-xl bg-white border border-[#D84C70] ring-1 ring-[#D84C70]/30 shadow-xs space-y-1.5">
+                        <div className="flex items-start gap-2 text-[13px] font-semibold text-slate-900 leading-snug">
+                          <MapPin className="w-4 h-4 text-[#D84C70] shrink-0 mt-0.5" />
+                          <span>{selectedOption.label}</span>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-2 pl-6 text-[12.5px]">
+                          <Clock className="w-3.5 h-3.5 text-[#D84C70]" />
+                          <span className="font-bold text-slate-800">OPD:</span>
+                          <span className="bg-[#FFF5F7] px-2.5 py-0.5 rounded-full border border-[#F5CAD5] font-bold text-[#88213B]">
+                            {selectedOption.opdTime}
+                          </span>
+                          <span className="text-slate-500 font-medium">
+                            ({selectedOption.opdDays})
+                          </span>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {[
+                          "10:00 AM – 5:00 PM (Mon – Sat)",
+                          "5:00 PM – 8:00 PM (Mon – Sat)",
+                        ].map((slot) => (
+                          <button
+                            key={slot}
+                            type="button"
+                            onClick={() => setFormData({ ...formData, time: slot })}
+                            className={`p-3 rounded-xl border text-[13px] font-medium text-left transition-all cursor-pointer ${
+                              formData.time === slot
+                                ? "bg-white border-[#D84C70] text-[#D84C70] shadow-xs ring-1 ring-[#D84C70]"
+                                : "bg-white/60 border-[#F5D6DE] text-slate-600 hover:bg-white"
+                            }`}
+                          >
+                            <div className="flex items-center gap-2">
+                              <Clock className="w-3.5 h-3.5" />
+                              <span>{slot}</span>
+                            </div>
+                          </button>
+                        ))}
+                      </div>
+                    )}
                   </div>
 
                   {/* Message */}

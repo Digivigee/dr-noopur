@@ -155,25 +155,15 @@ export default function ProfessionalJourneyPage() {
                 </div>
               </div>
 
-              {/* Slot #10 Visual */}
+              {/* Credential Highlight Card (Hero Image Removed) */}
               <div className="lg:col-span-5">
-                <div className="relative w-full aspect-[4/3] rounded-3xl overflow-hidden bg-gradient-to-tr from-[#FFF5F7] to-[#FCE8ED] border-2 border-white shadow-xl shadow-rose-950/5">
-                  <SlotImage
-                    slot={10}
-                    fill
-                    priority
-                    className="object-cover object-center"
-                    sizes="(max-width: 1024px) 100vw, 500px"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent pointer-events-none" />
-                  <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md p-3.5 rounded-2xl border border-rose-100 shadow-sm">
-                    <p className="text-xs font-bold text-slate-900 leading-snug">
-                      Academic Rigor &amp; Surgical Excellence
-                    </p>
-                    <p className="text-[11px] text-slate-500 mt-0.5">
-                      MBBS, MS (Gen Surgery), Fellowship in Breast Surgical Oncology
-                    </p>
-                  </div>
+                <div className="w-full rounded-3xl bg-white border border-[#F0D5DC] shadow-sm p-6 sm:p-8 space-y-2">
+                  <p className="text-sm sm:text-base font-bold text-slate-900 leading-snug">
+                    Academic Rigor &amp; Surgical Excellence
+                  </p>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    MBBS, MS (Gen Surgery), Fellowship in Breast Surgical Oncology
+                  </p>
                 </div>
               </div>
 

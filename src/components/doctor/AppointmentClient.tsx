@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { SlotImage } from "@/components/common/SlotImage";
 import { 
   Calendar, 
   Clock, 
@@ -155,70 +154,41 @@ export default function AppointmentClient({
           
           {/* 1. TOP HEADER BANNER */}
           <div className="relative w-full rounded-3xl bg-gradient-to-r from-[#FFF0F3] via-[#FDF2F4] to-[#FFF5F7] border border-[#F5D6DE] p-8 sm:p-12 mb-12 overflow-hidden shadow-xs">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              
-              <div className="lg:col-span-8 space-y-4">
-                <span className="text-[11px] sm:text-[12px] font-bold tracking-widest uppercase text-[#D84C70] block">
-                  {content.heroBadge || "YOUR HEALTH, OUR PRIORITY"}
-                </span>
-                <h1 className="font-serif text-[40px] sm:text-[50px] font-bold text-[#1A202C] leading-tight">
-                  {content.heroHeadline || "Book an"}&nbsp;
-                  {content.heroHeadlineHighlight && (
-                    <span className="italic font-serif text-[#D84C70]">
-                      {content.heroHeadlineHighlight}
-                    </span>
-                  )}
-                </h1>
-                <p className="text-slate-600 text-[15px] sm:text-[16px] max-w-2xl leading-relaxed">
-                  {content.heroSubheadline || "Take the first step towards better breast health. Book your consultation with Dr. Noopur Patel easily and at your convenience."}
-                </p>
+            <div className="max-w-3xl space-y-4">
+              <span className="text-[11px] sm:text-[12px] font-bold tracking-widest uppercase text-[#D84C70] block">
+                {content.heroBadge || "YOUR HEALTH, OUR PRIORITY"}
+              </span>
+              <h1 className="font-serif text-[40px] sm:text-[50px] font-bold text-[#1A202C] leading-tight">
+                {content.heroHeadline || "Book an"}&nbsp;
+                {content.heroHeadlineHighlight && (
+                  <span className="italic font-serif text-[#D84C70]">
+                    {content.heroHeadlineHighlight}
+                  </span>
+                )}
+              </h1>
+              <p className="text-slate-600 text-[15px] sm:text-[16px] max-w-2xl leading-relaxed">
+                {content.heroSubheadline || "Take the first step towards better breast health. Book your consultation with Dr. Noopur Patel easily and at your convenience."}
+              </p>
 
-                {/* 4 Feature Badges */}
-                <div className="flex flex-wrap items-center gap-3 pt-3">
-                  <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/80 border border-[#F5D6DE] text-[12.5px] font-medium text-slate-700">
-                    <ShieldCheck className="w-4 h-4 text-[#D84C70]" />
-                    <span>Expert Consultation</span>
-                  </div>
-                  <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/80 border border-[#F5D6DE] text-[12.5px] font-medium text-slate-700">
-                    <Clock className="w-4 h-4 text-[#D84C70]" />
-                    <span>Flexible Timings</span>
-                  </div>
-                  <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/80 border border-[#F5D6DE] text-[12.5px] font-medium text-slate-700">
-                    <ShieldCheck className="w-4 h-4 text-[#D84C70]" />
-                    <span>Confidential Care</span>
-                  </div>
-                  <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/80 border border-[#F5D6DE] text-[12.5px] font-medium text-slate-700">
-                    <Heart className="w-4 h-4 text-[#D84C70]" />
-                    <span>Personalised Support</span>
-                  </div>
+              {/* 4 Feature Badges */}
+              <div className="flex flex-wrap items-center gap-3 pt-3">
+                <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/80 border border-[#F5D6DE] text-[12.5px] font-medium text-slate-700">
+                  <ShieldCheck className="w-4 h-4 text-[#D84C70]" />
+                  <span>Expert Consultation</span>
+                </div>
+                <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/80 border border-[#F5D6DE] text-[12.5px] font-medium text-slate-700">
+                  <Clock className="w-4 h-4 text-[#D84C70]" />
+                  <span>Flexible Timings</span>
+                </div>
+                <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/80 border border-[#F5D6DE] text-[12.5px] font-medium text-slate-700">
+                  <ShieldCheck className="w-4 h-4 text-[#D84C70]" />
+                  <span>Confidential Care</span>
+                </div>
+                <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/80 border border-[#F5D6DE] text-[12.5px] font-medium text-slate-700">
+                  <Heart className="w-4 h-4 text-[#D84C70]" />
+                  <span>Personalised Support</span>
                 </div>
               </div>
-
-              {/* Right Side: Doctor Visual */}
-              <div className="lg:col-span-4 flex justify-center lg:justify-end">
-                <div className="w-[260px] sm:w-[280px] bg-white rounded-3xl overflow-hidden border border-[#F5D6DE] shadow-sm flex flex-col">
-                  <div className="relative w-full h-[220px] sm:h-[240px] overflow-hidden bg-rose-50/30">
-                    <SlotImage
-                      slot={45}
-                      src="/images/doctor/optimized/dr-noopur-patel-portrait-clinical.webp"
-                      alt="Dr. Noopur Patel, Breast Cancer Surgeon at Marengo CIMS Hospital"
-                      fill
-                      className="object-cover object-top"
-                      priority
-                      sizes="280px"
-                    />
-                  </div>
-                  <div className="p-3 bg-gradient-to-b from-white to-[#FFF5F7] text-center border-t border-[#F5CAD5]">
-                    <p className="font-serif italic text-xs text-[#88213B] font-bold leading-tight">
-                      &ldquo;Early Detection Saves Lives&rdquo;
-                    </p>
-                    <p className="text-[10px] text-slate-500 font-medium mt-0.5">
-                      — Dr. Noopur Patel
-                    </p>
-                  </div>
-                </div>
-              </div>
-
             </div>
           </div>
 

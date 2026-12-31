@@ -29,9 +29,15 @@ export default function DoctorNavbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      const y = window.scrollY;
+      setIsScrolled((prev) => {
+        if (y > 60) return true;
+        if (y < 10) return false;
+        return prev;
+      });
     };
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -137,14 +143,9 @@ export default function DoctorNavbar() {
   )}`;
 
   return (
-    <header className="w-full z-50 sticky top-0 transition-all duration-300">
-      
-      {/* 1. TOP UTILITY BAR (Ultra-minimalist, sleek, calm) */}
-      <div
-        className={`bg-[#FCF9FA] border-b border-[#F0E4E7] text-[11.5px] text-slate-600 hidden md:block transition-all duration-300 ${
-          isScrolled ? "max-h-0 py-0 opacity-0 overflow-hidden" : "max-h-10 py-1.5 opacity-100"
-        }`}
-      >
+    <>
+      {/* 1. TOP UTILITY BAR (Scrolls away naturally — zero layout shift or sticky jitter) */}
+      <div className="bg-[#FCF9FA] border-b border-[#F0E4E7] text-[11.5px] text-slate-600 hidden md:block py-1.5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           <div className="flex items-center space-x-6">
             <span className="flex items-center gap-1.5 text-slate-700 font-medium">
@@ -177,15 +178,14 @@ export default function DoctorNavbar() {
         </div>
       </div>
 
-      {/* 2. MAIN NAVIGATION BAR (Uncluttered, Minimalist Luxury) */}
-      <nav
-        className={`w-full bg-white/95 backdrop-blur-md transition-all duration-300 ${
-          isScrolled
-            ? "shadow-[0_4px_20px_rgba(23,25,35,0.05)] py-1.5 border-b border-slate-100"
-            : "py-1.5 sm:py-2 border-b border-slate-100"
-        }`}
-        aria-label="Main Navigation"
-      >
+      <header className="w-full z-50 sticky top-0">
+        {/* 2. MAIN NAVIGATION BAR (Constant height — smooth shadow only on scroll) */}
+        <nav
+          className={`w-full bg-white/95 backdrop-blur-md py-1.5 sm:py-2 border-b border-slate-100 transition-shadow duration-300 ${
+            isScrolled ? "shadow-[0_4px_20px_rgba(23,25,35,0.06)]" : ""
+          }`}
+          aria-label="Main Navigation"
+        >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
           
           {/* Logo Branding */}
@@ -513,5 +513,6 @@ export default function DoctorNavbar() {
         </div>
       )}
     </header>
+    </>
   );
 }

@@ -81,7 +81,7 @@ const MENTORS = [
     slot: 19,
     name: "Multidisciplinary Clinical Breast Care",
     role: "Clinical Oncology Tumor Board",
-    desc: "Collaborative training across diagnostic radiology, immunohistochemistry pathology, and radiation planning.",
+    desc: "Collaborative training across diagnostic radiology, immunohistochemistry pathology, radiation planning and patient management with guidance of Dr. Geeta Kadayaprath (Senior Director Breast Onco Surgery, at Apollo Hospital, Delhi).",
   },
 ];
 
@@ -328,10 +328,10 @@ export default function ProfessionalJourneyPage() {
                       <p className="text-xs font-semibold text-[#D84C70] mt-0.5">
                         {m.role}
                       </p>
-                      {m.slot === 18 ? (
+                      {m.slot === 18 || m.slot === 19 ? (
                         <div className="mt-2">
                           <p
-                            data-edit-key="mentor-desc-18"
+                            data-edit-key={`mentor-desc-${m.slot}`}
                             className="text-xs text-slate-600 leading-relaxed"
                           >
                             {m.desc}

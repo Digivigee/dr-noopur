@@ -120,9 +120,7 @@ export default function ProfessionalJourneyPage() {
             ========================================================================= */}
         <section className="w-full py-12 lg:py-18 bg-gradient-to-b from-[#FFF5F7] via-[#FCF9FA] to-white border-b border-[#F5CAD5]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              
-              <div className="lg:col-span-7 space-y-4">
+            <div className="max-w-3xl space-y-4">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#F5CAD5] text-[#88213B] text-[11px] sm:text-xs font-bold tracking-wider uppercase shadow-xs">
                   <GraduationCap className="w-3.5 h-3.5 text-[#D84C70]" />
                   <span>VERIFIED CREDENTIALS &amp; TRAINING</span>
@@ -153,20 +151,6 @@ export default function ProfessionalJourneyPage() {
                     <span>Inquire: {SITE_CONFIG.contact.phone}</span>
                   </a>
                 </div>
-              </div>
-
-              {/* Credential Highlight Card (Hero Image Removed) */}
-              <div className="lg:col-span-5">
-                <div className="w-full rounded-3xl bg-white border border-[#F0D5DC] shadow-sm p-6 sm:p-8 space-y-2">
-                  <p className="text-sm sm:text-base font-bold text-slate-900 leading-snug">
-                    Academic Rigor &amp; Surgical Excellence
-                  </p>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    MBBS, MS (Gen Surgery), Fellowship in Breast Surgical Oncology
-                  </p>
-                </div>
-              </div>
-
             </div>
           </div>
         </section>

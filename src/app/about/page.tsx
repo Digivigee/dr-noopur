@@ -186,60 +186,43 @@ export default async function AboutPage() {
         {/* 2. MEET YOUR DOCTOR SECTION */}
         <section className="w-full py-16 lg:py-24 bg-white border-b border-rose-100/60">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-              
-              <div className="lg:col-span-6 flex justify-center">
-                <div className="relative w-full max-w-[480px] aspect-[4/3] rounded-3xl overflow-hidden border border-[#F5D6DE] shadow-lg">
-                  <SlotImage
-                    slot={8}
-                    src={DOCTOR_PROFILE_IMAGES.spotlightStanding.src}
-                    alt={DOCTOR_PROFILE_IMAGES.spotlightStanding.alt}
-                    fill
-                    className="object-cover object-[center_20%]"
-                    sizes="(max-width: 768px) 100vw, 480px"
-                  />
+            <div className="max-w-4xl mx-auto space-y-5">
+              <span className="text-[11px] sm:text-[12px] font-bold tracking-widest uppercase text-[#D84C70] block">
+                MEET YOUR DOCTOR
+              </span>
+              <h2 className="font-serif text-[32px] sm:text-[38px] font-bold text-[#1A202C]">
+                {aboutContent.storyTitle || "Meet Dr. Noopur Patel"}
+              </h2>
+              <p className="text-[15px] font-semibold text-[#D84C70]">
+                Breast Surgeon &amp; Oncoplastic Surgeon
+              </p>
+              <p className="text-slate-600 text-[15px] leading-relaxed">
+                {aboutContent.storyParagraph1 || "Dr. Noopur Patel is an Associate Consultant in Surgical Breast Oncology at Marengo CIMS Hospital, Ahmedabad. Dedicated to providing comprehensive, compassionate and personalised care for women at every stage of their breast health journey."}
+              </p>
+              {aboutContent.storyParagraph2 && (
+                <p className="text-slate-600 text-[15px] leading-relaxed pt-1">
+                  {aboutContent.storyParagraph2}
+                </p>
+              )}
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3">
+                <div className="flex items-center gap-2 p-2.5 rounded-xl bg-[#FFF8F9] border border-[#F5D6DE]">
+                  <ShieldCheck className="w-4 h-4 text-[#D84C70] flex-shrink-0" />
+                  <span className="text-[12.5px] font-semibold text-slate-800">Evidence-Based</span>
+                </div>
+                <div className="flex items-center gap-2 p-2.5 rounded-xl bg-[#FFF8F9] border border-[#F5D6DE]">
+                  <Heart className="w-4 h-4 text-[#D84C70] flex-shrink-0" />
+                  <span className="text-[12.5px] font-semibold text-slate-800">Patient-Centred</span>
+                </div>
+                <div className="flex items-center gap-2 p-2.5 rounded-xl bg-[#FFF8F9] border border-[#F5D6DE]">
+                  <Activity className="w-4 h-4 text-[#D84C70] flex-shrink-0" />
+                  <span className="text-[12.5px] font-semibold text-slate-800">Advanced Techniques</span>
+                </div>
+                <div className="flex items-center gap-2 p-2.5 rounded-xl bg-[#FFF8F9] border border-[#F5D6DE]">
+                  <Sparkles className="w-4 h-4 text-[#D84C70] flex-shrink-0" />
+                  <span className="text-[12.5px] font-semibold text-slate-800">Aesthetic Focus</span>
                 </div>
               </div>
-
-              <div className="lg:col-span-6 space-y-5">
-                <span className="text-[11px] sm:text-[12px] font-bold tracking-widest uppercase text-[#D84C70] block">
-                  MEET YOUR DOCTOR
-                </span>
-                <h2 className="font-serif text-[32px] sm:text-[38px] font-bold text-[#1A202C]">
-                  {aboutContent.storyTitle || "Meet Dr. Noopur Patel"}
-                </h2>
-                <p className="text-[15px] font-semibold text-[#D84C70]">
-                  Breast Surgeon &amp; Oncoplastic Surgeon
-                </p>
-                <p className="text-slate-600 text-[15px] leading-relaxed">
-                  {aboutContent.storyParagraph1 || "Dr. Noopur Patel is an Associate Consultant in Surgical Breast Oncology at Marengo CIMS Hospital, Ahmedabad. Dedicated to providing comprehensive, compassionate and personalised care for women at every stage of their breast health journey."}
-                </p>
-                {aboutContent.storyParagraph2 && (
-                  <p className="text-slate-600 text-[15px] leading-relaxed pt-1">
-                    {aboutContent.storyParagraph2}
-                  </p>
-                )}
-
-                <div className="grid grid-cols-2 gap-3 pt-3">
-                  <div className="flex items-center gap-2 p-2.5 rounded-xl bg-[#FFF8F9] border border-[#F5D6DE]">
-                    <ShieldCheck className="w-4 h-4 text-[#D84C70] flex-shrink-0" />
-                    <span className="text-[12.5px] font-semibold text-slate-800">Evidence-Based</span>
-                  </div>
-                  <div className="flex items-center gap-2 p-2.5 rounded-xl bg-[#FFF8F9] border border-[#F5D6DE]">
-                    <Heart className="w-4 h-4 text-[#D84C70] flex-shrink-0" />
-                    <span className="text-[12.5px] font-semibold text-slate-800">Patient-Centred</span>
-                  </div>
-                  <div className="flex items-center gap-2 p-2.5 rounded-xl bg-[#FFF8F9] border border-[#F5D6DE]">
-                    <Activity className="w-4 h-4 text-[#D84C70] flex-shrink-0" />
-                    <span className="text-[12.5px] font-semibold text-slate-800">Advanced Techniques</span>
-                  </div>
-                  <div className="flex items-center gap-2 p-2.5 rounded-xl bg-[#FFF8F9] border border-[#F5D6DE]">
-                    <Sparkles className="w-4 h-4 text-[#D84C70] flex-shrink-0" />
-                    <span className="text-[12.5px] font-semibold text-slate-800">Aesthetic Focus</span>
-                  </div>
-                </div>
-              </div>
-
             </div>
           </div>
         </section>
